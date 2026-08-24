@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { CONTENT } from '../content.js';
 
 export default function Hero() {
-  const { eyebrow, headline, subheadline, primaryCta, secondaryCta } = CONTENT.hero;
+  const { eyebrow, headline, subheadline, primaryCta, secondaryCta, badge, note } = CONTENT.hero;
 
   return (
     <section
@@ -82,8 +82,8 @@ export default function Hero() {
             fontSize: 12,
           }}
         >
-          <span className="pill pill-dot">Live</span>
-          <span>Built at the intersection of AI, automation &amp; commerce.</span>
+          <span className="pill pill-dot">{badge}</span>
+          <span>{note}</span>
         </motion.div>
       </div>
 
