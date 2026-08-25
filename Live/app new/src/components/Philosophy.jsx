@@ -6,7 +6,7 @@ const viewOnce = { once: true, margin: '-80px 0px' };
 export default function Philosophy() {
   const { eyebrow, title, paragraphs, closing } = CONTENT.philosophy;
   return (
-    <section id="philosophy" className="section">
+    <section id="problem" className="section">
       <div className="container" style={{ maxWidth: 880 }}>
         <motion.div
           className="eyebrow"

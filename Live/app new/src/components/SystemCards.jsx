@@ -22,7 +22,7 @@ export default function SystemCards() {
   }
 
   return (
-    <section id="systems" className="section">
+    <section id="approach" className="section">
       <div className="container">
         <div className="section-heading">
           <motion.div
