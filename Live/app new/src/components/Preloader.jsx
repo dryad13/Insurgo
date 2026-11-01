@@ -26,14 +26,23 @@ const draw = (delay = 0, duration = 1.5) => ({
  * (we used to use 0ms there, which looked like a single flash and “nothing
  * displayed”).
  */
+function alreadySeen() {
+  try {
+    return sessionStorage.getItem('insurgo-preloader') === 'done';
+  } catch {
+    return false;
+  }
+}
+
 export default function Preloader() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(() => !alreadySeen());
   // Read once so path animations match timing on first paint (no one-frame wrong mode).
   const [reducedMotion] = useState(getPrefersReducedMotion);
   const timeoutRef = useRef(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!visible) return;
 
     const hideAfterMs = reducedMotion ? 1800 : 4000;
     let cancelled = false;
@@ -43,7 +52,13 @@ export default function Preloader() {
       requestAnimationFrame(() => {
         if (cancelled) return;
         timeoutRef.current = window.setTimeout(() => {
-          if (!cancelled) setVisible(false);
+          if (cancelled) return;
+          try {
+            sessionStorage.setItem('insurgo-preloader', 'done');
+          } catch {
+            /* ignore private-mode failures */
+          }
+          setVisible(false);
         }, hideAfterMs);
       });
     });
@@ -56,7 +71,7 @@ export default function Preloader() {
         timeoutRef.current = null;
       }
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, visible]);
 
   const layer = (
     <AnimatePresence mode="wait">
@@ -77,7 +92,7 @@ export default function Preloader() {
             alignItems: 'center',
             justifyContent: 'center',
             // Fallback in case --bg-canvas is late; matches styles.css
-            background: 'var(--bg-canvas, #0a0a0f)',
+            background: 'var(--bg-canvas, #0e0e10)',
             pointerEvents: 'auto',
             isolation: 'isolate',
           }}

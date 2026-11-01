@@ -4,6 +4,12 @@ staticSites:
     buildCommand: npm ci && npm run build
     publishPath: dist
     pullRequestPreviewsEnabled: true
+    # Static files only. The Netlify functions under Live/app new/netlify/functions
+    # (chat and the WhatsApp proxies) do not run on Render. Leave them as they are.
+    routes:
+      - type: rewrite
+        source: /services/*
+        destination: /index.html
 
 services:
   - type: worker

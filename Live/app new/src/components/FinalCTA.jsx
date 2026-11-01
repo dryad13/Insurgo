@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion';
 import { CONTENT } from '../content.js';
+import ContactForm from './ContactForm.jsx';
 
 const viewOnce = { once: true, margin: '-80px 0px' };
 
 export default function FinalCTA() {
-  const { eyebrow, headline, subtext, primary, secondary } = CONTENT.cta;
+  const { eyebrow, headline, subtext, note, primary, pricing } = CONTENT.cta;
 
   return (
-    <section className="section" style={{ paddingBottom: 'clamp(48px, 8vw, 96px)' }}>
+    <section id="contact" className="section" style={{ paddingBottom: 'clamp(48px, 8vw, 96px)' }}>
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -28,7 +29,6 @@ export default function FinalCTA() {
             overflow: 'hidden',
           }}
         >
-          {/* very subtle accent glow in the corner */}
           <div
             aria-hidden
             style={{
@@ -38,30 +38,34 @@ export default function FinalCTA() {
               width: 320,
               height: 320,
               borderRadius: '50%',
-              background:
-                'radial-gradient(circle, rgba(251,12,12,0.22) 0%, transparent 60%)',
+              background: 'radial-gradient(circle, rgba(251,12,12,0.22) 0%, transparent 60%)',
               filter: 'blur(40px)',
               pointerEvents: 'none',
             }}
           />
 
           <div className="eyebrow">{eyebrow}</div>
-          <h2 className="display" style={{ maxWidth: '16ch' }}>
+          <h2 className="display" style={{ maxWidth: '18ch' }}>
             {headline}
           </h2>
-          <p
-            className="body-lg"
-            style={{ color: 'var(--text-tertiary)', maxWidth: '60ch' }}
-          >
+          <p className="body-lg" style={{ color: 'var(--text-tertiary)', maxWidth: '60ch' }}>
             {subtext}
           </p>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
-            <a href={primary.href} className="btn btn-primary btn-arrow">
-              {primary.label}
-            </a>
-            <a href={secondary.href} className="btn btn-ghost">
-              {secondary.label}
-            </a>
+          {note && (
+            <p className="small" style={{ color: 'var(--text-secondary)' }}>
+              {note}
+            </p>
+          )}
+          <a href="#contact-form" className="btn btn-primary btn-arrow">
+            {primary.label}
+          </a>
+          {pricing && (
+            <p className="small" style={{ maxWidth: '62ch' }}>
+              {pricing}
+            </p>
+          )}
+          <div style={{ width: '100%', marginTop: 8 }}>
+            <ContactForm />
           </div>
         </motion.div>
       </div>

@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { CONTENT } from '../content.js';
+import SmartLink from './SmartLink.jsx';
 
-const SECTION_IDS = CONTENT.nav.links.map((l) => l.href.replace(/^#/, ''));
+function sectionId(href) {
+  const hash = href.includes('#') ? href.split('#')[1] : '';
+  return hash || null;
+}
 
 export default function Navbar() {
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState(null);
@@ -11,13 +17,22 @@ export default function Navbar() {
 
   // Scroll + progress
   useEffect(() => {
+    let ticking = false;
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 8);
-
-      const doc = document.documentElement;
-      const max = Math.max(doc.scrollHeight - doc.clientHeight, 1);
-      setProgress(Math.min(1, Math.max(0, y / max)));
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const y = window.scrollY;
+        setScrolled((prev) => {
+          const next = y > 8;
+          return prev === next ? prev : next;
+        });
+        const doc = document.documentElement;
+        const max = Math.max(doc.scrollHeight - doc.clientHeight, 1);
+        const next = Math.round((Math.min(1, Math.max(0, y / max))) * 200) / 200;
+        setProgress((prev) => (prev === next ? prev : next));
+      });
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -28,9 +43,17 @@ export default function Navbar() {
     };
   }, []);
 
+  useEffect(() => {
+    if (location.pathname !== '/') setActiveId(null);
+  }, [location.pathname]);
+
   // Scroll-spy: highlight whichever section currently owns the center of the viewport.
   useEffect(() => {
-    const targets = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    const targets = CONTENT.nav.links
+      .map((l) => sectionId(l.href))
+      .filter(Boolean)
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
     if (!targets.length) return;
 
     const observer = new IntersectionObserver(
@@ -57,7 +80,7 @@ export default function Navbar() {
 
     targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
-  }, []);
+  }, [location.pathname]);
 
   return (
     <header
@@ -65,7 +88,7 @@ export default function Navbar() {
         position: 'sticky',
         top: 0,
         zIndex: 20,
-        background: scrolled ? 'rgba(15, 16, 17, 0.82)' : 'rgba(10, 10, 15, 0.0)',
+        background: scrolled ? 'rgba(14, 14, 16, 0.82)' : 'rgba(14, 14, 16, 0)',
         backdropFilter: scrolled ? 'blur(14px) saturate(140%)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(14px) saturate(140%)' : 'none',
         borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent',
@@ -81,8 +104,8 @@ export default function Navbar() {
           height: 64,
         }}
       >
-        <a
-          href="#top"
+        <SmartLink
+          href="/"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -103,7 +126,7 @@ export default function Navbar() {
               filter: 'drop-shadow(0 0 10px rgba(251, 12, 12, 0.22))',
             }}
           />
-        </a>
+        </SmartLink>
 
         <nav
           aria-label="Primary"
@@ -115,10 +138,11 @@ export default function Navbar() {
           className="nav-desktop"
         >
           {CONTENT.nav.links.map((l) => {
-            const id = l.href.replace(/^#/, '');
-            const isActive = activeId === id;
+            const id = sectionId(l.href);
+            const onService = l.label === 'Services' && location.pathname.startsWith('/services');
+            const isActive = onService || (id ? activeId === id : location.pathname === '/' && !activeId);
             return (
-              <a
+              <SmartLink
                 key={l.href}
                 href={l.href}
                 aria-current={isActive ? 'true' : undefined}
@@ -147,19 +171,19 @@ export default function Navbar() {
                     transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
                 />
-              </a>
+              </SmartLink>
             );
           })}
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a
+          <SmartLink
             href={CONTENT.nav.cta.href}
             className="btn btn-primary"
             style={{ padding: '8px 14px' }}
           >
             {CONTENT.nav.cta.label}
-          </a>
+          </SmartLink>
           <button
             type="button"
             aria-label="Toggle menu"
@@ -230,10 +254,11 @@ export default function Navbar() {
             }}
           >
             {CONTENT.nav.links.map((l) => {
-              const id = l.href.replace(/^#/, '');
-              const isActive = activeId === id;
+              const id = sectionId(l.href);
+              const onService = l.label === 'Services' && location.pathname.startsWith('/services');
+              const isActive = onService || (id ? activeId === id : location.pathname === '/' && !activeId);
               return (
-                <a
+                <SmartLink
                   key={l.href}
                   href={l.href}
                   onClick={() => setMenuOpen(false)}
@@ -260,7 +285,7 @@ export default function Navbar() {
                     />
                   )}
                   {l.label}
-                </a>
+                </SmartLink>
               );
             })}
           </div>

@@ -3,12 +3,11 @@ import { CONTENT } from '../content.js';
 
 const viewOnce = { once: true, margin: '-80px 0px' };
 
-export default function SystemFlow() {
+export default function SystemFlow({ embedded = false, highlighted = true }) {
   const { eyebrow, title, intro, steps } = CONTENT.flow;
 
-  return (
-    <section id="flow" className="section" style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.015) 50%, transparent 100%)' }}>
-      <div className="container">
+  const body = (
+    <>
         <div className="section-heading">
           <motion.div
             className="eyebrow"
@@ -102,7 +101,29 @@ export default function SystemFlow() {
             </motion.div>
           ))}
         </div>
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div
+        id="flow"
+        style={{
+          borderRadius: 'var(--r-panel)',
+          border: highlighted ? '1px solid var(--border-accent)' : '1px solid var(--border-subtle)',
+          padding: '28px 8px 8px',
+          background: highlighted ? 'rgba(251, 12, 12, 0.04)' : 'transparent',
+          transition: 'border-color 180ms ease, background 180ms ease',
+        }}
+      >
+        {body}
       </div>
+    );
+  }
+
+  return (
+    <section id="flow" className="section">
+      <div className="container">{body}</div>
     </section>
   );
 }

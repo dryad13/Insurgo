@@ -6,7 +6,7 @@
 
 :root {
   /* Backgrounds */
-  --bg-canvas: #0a0a0f;
+  --bg-canvas: #0e0e10;
   --bg-panel: #0f1011;
   --bg-surface: #191a1b;
   --bg-surface-2: #28282c;
@@ -67,9 +67,11 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  /* Every [id] landing target gets breathing room so sticky nav doesn't cover it */
+  /* Instant hash jumps. Smooth scrolling here re-applies :target when a
+     preview iframe resizes, which feels like the page reloading on scroll. */
   scroll-padding-top: 96px;
+  overflow-x: clip;
+  overscroll-behavior: none;
 }
 
 html,
@@ -83,7 +85,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior: none;
 }
 
 section[id],
@@ -98,8 +101,7 @@ section[id],
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100%;
 }
 
 #root {
@@ -114,26 +116,24 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
+  overflow: hidden;
+  contain: strict;
   background: radial-gradient(
       ellipse 80% 50% at 50% 0%,
       rgba(251, 12, 12, 0.06),
       transparent 55%
     ),
     radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 255, 255, 0.02), transparent 60%);
-  transform-origin: 50% 0%;
   animation: canvas-breathe 8.5s ease-in-out infinite;
-  will-change: opacity, transform;
 }
 
 @keyframes canvas-breathe {
   0%,
   100% {
     opacity: 0.92;
-    transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.018);
   }
 }
 
@@ -352,6 +352,75 @@ p {
 }
 .card-accent {
   border-color: var(--border-accent);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.card-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.form-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.field legend {
+  margin-bottom: 8px;
+}
+.check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-standard);
+  border-radius: var(--r-pill);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.check input {
+  accent-color: var(--accent);
+}
+textarea.input {
+  resize: vertical;
+  min-height: 120px;
+}
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plain-list li {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.numbered {
+  list-style: decimal;
+  padding-left: 1.2rem;
 }
 
 /* ───── Pill / Badge ───── */

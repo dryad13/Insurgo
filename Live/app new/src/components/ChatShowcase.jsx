@@ -399,7 +399,7 @@ export default function ChatShowcase() {
   }, [isWaAdmin]);
 
   return (
-    <section id="contact" className="section">
+    <section id="assistant" className="section">
       <div className="container" style={{ maxWidth: 880 }}>
         <div className="section-heading">
           <motion.div

@@ -1,4 +1,5 @@
 import { CONTENT } from '../content.js';
+import SmartLink from './SmartLink.jsx';
 
 export default function Footer() {
   const { tagline, columns, copyright } = CONTENT.footer;
@@ -45,9 +46,14 @@ export default function Footer() {
               }}
             />
           </div>
-          <p className="small" style={{ maxWidth: '32ch' }}>
+          <p className="small" style={{ maxWidth: '36ch', color: 'var(--text-primary)' }}>
             {tagline}
           </p>
+          {CONTENT.footer.blurb && (
+            <p className="small" style={{ maxWidth: '36ch', marginTop: 8 }}>
+              {CONTENT.footer.blurb}
+            </p>
+          )}
         </div>
 
         {columns.map((col) => (
@@ -76,7 +82,7 @@ export default function Footer() {
             >
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <a
+                  <SmartLink
                     href={l.href}
                     style={{
                       fontSize: 14,
@@ -85,7 +91,7 @@ export default function Footer() {
                     }}
                   >
                     {l.label}
-                  </a>
+                  </SmartLink>
                 </li>
               ))}
             </ul>
@@ -112,17 +118,31 @@ export default function Footer() {
         >
           {copyright}
         </span>
-        <a
-          href="mailto:hello@insurgo.systems"
-          className="mono"
-          style={{
-            fontSize: 12,
-            color: 'var(--text-tertiary)',
-            fontWeight: 510,
-          }}
-        >
-          hello@insurgo.systems
-        </a>
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+          {CONTENT.footer.social?.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mono"
+              style={{ fontSize: 12, color: 'var(--text-tertiary)', fontWeight: 510 }}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="mailto:hello@insurgo.systems"
+            className="mono"
+            style={{
+              fontSize: 12,
+              color: 'var(--text-tertiary)',
+              fontWeight: 510,
+            }}
+          >
+            hello@insurgo.systems
+          </a>
+        </div>
       </div>
     </footer>
   );

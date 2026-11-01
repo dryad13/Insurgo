@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CONTENT } from '../content.js';
+import SystemFlow from './SystemFlow.jsx';
 
 const viewOnce = { once: true, margin: '-80px 0px' };
 
 export default function SystemCards() {
-  const { eyebrow, title, cards } = CONTENT.systems;
+  const { eyebrow, title, intro, cards } = CONTENT.systems;
   const [[index, direction], setIndex] = useState([0, 0]);
   const current = cards[index];
 
@@ -44,6 +45,18 @@ export default function SystemCards() {
           >
             {title}
           </motion.h2>
+          {intro && (
+            <motion.p
+              className="body-lg"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewOnce}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              style={{ color: 'var(--text-tertiary)' }}
+            >
+              {intro}
+            </motion.p>
+          )}
         </div>
 
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
@@ -90,13 +103,6 @@ export default function SystemCards() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: direction >= 0 ? -36 : 36 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
-              onDragEnd={(_, info) => {
-                if (info.offset.x > 80) paginate(-1);
-                if (info.offset.x < -80) paginate(1);
-              }}
               style={{ display: 'flex', flexDirection: 'column', gap: 16, minHeight: 280 }}
             >
               <div
@@ -173,6 +179,10 @@ export default function SystemCards() {
                 }}
               />
             ))}
+          </div>
+
+          <div style={{ marginTop: 36 }}>
+            <SystemFlow embedded highlighted={Boolean(current.demo)} />
           </div>
         </div>
       </div>

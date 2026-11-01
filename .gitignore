@@ -4,4 +4,5 @@ dist/
 .claude/
 .gstack/
 *.png
+!og.png
 *.jpeg

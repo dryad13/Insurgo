@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { CONTENT } from '../content.js';
+import SmartLink from './SmartLink.jsx';
 
 const viewOnce = { once: true, margin: '-80px 0px' };
 
@@ -39,13 +40,13 @@ export default function FoundingClients() {
                 </p>
               ))}
             </div>
-            <a
+            <SmartLink
               href={cta.href}
               className="btn btn-primary btn-arrow"
               style={{ marginTop: 24 }}
             >
               {cta.label}
-            </a>
+            </SmartLink>
           </div>
 
           <ul
