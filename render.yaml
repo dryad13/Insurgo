@@ -4,14 +4,58 @@ staticSites:
     buildCommand: npm ci && npm run build
     publishPath: dist
     pullRequestPreviewsEnabled: true
-    # Static files only. The Netlify functions under Live/app new/netlify/functions
-    # (chat and the WhatsApp proxies) do not run on Render. Leave them as they are.
-    routes:
-      - type: rewrite
-        source: /services/*
-        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://insurgo.systems https://*.onrender.com https://openrouter.ai https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains; preload
 
 services:
+  - type: web
+    name: insurgo-api
+    runtime: node
+    plan: starter
+    region: oregon
+    rootDir: "Live/app new"
+    buildCommand: npm ci
+    startCommand: node api/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_ORIGIN
+        value: https://insurgo.systems
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: WA_BRIDGE_URL
+        sync: false
+      - key: WA_BRIDGE_SECRET
+        sync: false
+      - key: WA_ADMIN_TOKEN
+        sync: false
+      - key: TURNSTILE_SECRET
+        sync: false
+      - key: PUBLIC_WHATSAPP_E164
+        sync: false
+      - key: CHAT_RATE_PER_HOUR
+        value: "20"
+      - key: CHAT_RATE_PER_DAY
+        value: "60"
+
   - type: worker
     name: insurgo-hermes-gateway
     runtime: docker
@@ -25,12 +69,15 @@ services:
         sync: false
       - key: WHATSAPP_ENABLED
         value: "true"
+      # Open pairing is not enough. Public senders must stay on HERMES_PUBLIC_TOOLS.
       - key: GATEWAY_ALLOW_ALL_USERS
         value: "true"
+      - key: HERMES_PUBLIC_TOOLS
+        value: "capture_prospect,log_discovery,send_booking_link,mark_status,escalate_to_human"
       - key: WHATSAPP_ALLOWED_USERS
         sync: false
       - key: HERMES_ADMIN_E164
-        value: "+923333728901"
+        sync: false
       - key: HERMES_HOME
         value: /var/lib/hermes
       - key: XDG_CONFIG_HOME

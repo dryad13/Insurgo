@@ -1,8 +1,12 @@
 node_modules/
 dist/
+.astro/
 .DS_Store
 .claude/
 .gstack/
+.data/
 *.png
 !og.png
 *.jpeg
+.env
+.env.local
