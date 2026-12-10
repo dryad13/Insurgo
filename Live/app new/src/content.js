@@ -1,60 +1,140 @@
 /*
- * Content for the Insurgo Systems site.
+ * Single copy source for the Insurgo Systems site.
  * Insurgo is an embedded tech team: systems, software, design, and growth.
  * Never call it an agency. Do not invent clients, metrics, testimonials, or prices.
  * The "owned by you, not rented" promise is only for Build and Operate.
+ * US-first: USD, American English. Pakistan is a secondary audience.
  *
- * TODO: personalize `about` with the real founder background when it is available.
- * TODO: each item in `work` needs verified metrics and written permission before
- *       any client name or result number is published.
+ * Keep CHAT_SYSTEM_PROMPT / PITCH aligned with api/lib/pitch.js and
+ * Live/whatsapp-bridge/hermes/insurgo-system-prompt-v1.1.md.
  */
+
+export const PITCH = {
+  name: 'Insurgo Systems',
+  oneLiner:
+    'Insurgo Systems is an embedded tech team for US businesses: systems, software, design, and growth, built around how the business actually runs. Pakistan is a secondary audience, not the default.',
+  never: 'Never call Insurgo an agency. Do not invent clients, metrics, testimonials, or prices.',
+  ownership: 'The "owned by you, not rented" promise applies only to Build and Operate work.',
+  divisions: ['Build', 'Design', 'Grow', 'Operate'],
+  method: 'Track → Optimize → Automate (how we work, not a product name).',
+  cta: 'Primary ask is a free systems audit. Chat is a demo of how we think, labeled AI assistant. Do not quote prices.',
+};
+
+export const CHAT_SYSTEM_PROMPT = `You are the Insurgo Systems AI assistant.
+
+${PITCH.oneLiner}
+${PITCH.never}
+${PITCH.ownership}
+
+You help a visitor see how their operation could be tracked, then optimized, then automated. Four divisions: Build, Design, Grow, Operate.
+
+When they describe a business, answer in this shape:
+- 1–2 sentence diagnosis of the bottleneck
+- The system flow (plain language, arrows ok)
+- 2–3 bullet outcomes
+
+Keep it under 180 words. Plain text. No headers, no markdown tables. No pricing promises. Label invented numbers as estimates. End by offering a free systems audit if they want a human next step.`;
 
 export const SITE = {
   name: 'Insurgo Systems',
   url: 'https://insurgo.systems',
   email: 'hello@insurgo.systems',
   tagline: 'Built, Not Rented, Convenience Granted.',
-  title:
-    'Insurgo Systems | Your embedded tech team for systems, software, design and growth',
+  title: 'Insurgo Systems | Embedded tech team for US businesses',
   description:
-    'Insurgo Systems is your embedded tech team for systems, software, design, and growth, built around how your business actually runs.',
+    'Insurgo Systems is your embedded tech team for systems, software, design, and growth. US-first. Built around how your business actually runs.',
   linkedin: 'https://www.linkedin.com/company/insurgo-systems/',
   instagram: 'https://www.instagram.com/insurgo.systems/',
 };
 
+export function bookingHref() {
+  const fromEnv =
+    typeof import.meta !== 'undefined' ? import.meta.env?.PUBLIC_BOOKING_URL : '';
+  return fromEnv || '/#intake';
+}
+
+export function whatsappE164() {
+  const fromEnv =
+    typeof import.meta !== 'undefined' ? import.meta.env?.PUBLIC_WHATSAPP_E164 : '';
+  return String(fromEnv || '').replace(/[^\d]/g, '');
+}
+
+export const INDUSTRIES = [
+  {
+    id: 'cafe',
+    label: 'Cafe',
+    pain: 'Tickets, inventory, and the close of day live in three different places.',
+    flow: 'Sale → POS → inventory → low-stock flag → regulars → owner sparkline',
+  },
+  {
+    id: 'retail',
+    label: 'Retail',
+    pain: 'A sale on the floor does not update stock, the customer, or the till until someone retypes it.',
+    flow: 'Ring-up → stock → reorder flag → customer record → daily numbers',
+  },
+  {
+    id: 'repair',
+    label: 'Repair',
+    pain: 'Jobs, parts, and follow-ups sit in chats. Nobody sees the queue until a customer calls.',
+    flow: 'Intake → job ticket → parts → status text → invoice → follow-up',
+  },
+  {
+    id: 'clinic',
+    label: 'Clinic',
+    pain: 'Scheduling, notes, and billing do not agree, so the front desk translates all day.',
+    flow: 'Booking → visit → notes → billing → reminder',
+  },
+];
+
 export const CONTENT = {
   nav: {
     links: [
-      { label: 'Home', href: '/' },
       { label: 'Services', href: '/#services' },
       { label: 'Work', href: '/#work' },
       { label: 'About', href: '/#about' },
-      { label: 'Contact', href: '/#contact' },
+      { label: 'Contact', href: '/#intake' },
     ],
-    // Old homepage anchors still resolve. See ids on each section.
     legacy: [
       { label: 'The problem', href: '/#problem' },
       { label: 'How it works', href: '/#approach' },
       { label: 'Why Insurgo', href: '/#compare' },
       { label: 'FAQ', href: '/#faq' },
     ],
-    cta: { label: 'Start a Project', href: '/#contact' },
+    cta: { label: 'Book a free audit', href: '/#intake' },
   },
 
   hero: {
-    eyebrow: 'Your embedded tech team',
-    headline: 'We work inside your business, then build what it actually needs.',
+    eyebrow: 'Custom business systems for local operators',
+    headline: 'Your own system to run',
+    headlineAccent: 'the whole business.',
     subheadline:
-      'Systems, software, design and growth, built around how your business really runs.',
-    primaryCta: { label: 'Start a Project', href: '/#contact' },
-    secondaryCta: { label: 'Explore services', href: '/#services' },
+      'We build local shops and service businesses one connected system for inventory, sales, customers and cash. Built around how you actually work, and owned by you. Then we automate the busywork.',
+    primaryCta: { label: 'Book a free systems audit', href: '/#intake' },
+    secondaryCta: { label: 'See how it works', href: '/#approach' },
+    sampleLabel: 'Sample data',
+    trust: [
+      { title: 'US-hours overlap', body: 'Calls and demos scheduled in your time zone.' },
+      { title: 'You own it', body: 'Your code, your data. No per-seat rent.' },
+      { title: 'Weekly working demos', body: 'See real progress every week, not a big reveal.' },
+    ],
+  },
+
+  trust: {
+    eyebrow: 'How we work with you',
+    items: [
+      { title: 'US-hours overlap', body: 'We keep hours that overlap the US working day.' },
+      { title: 'You own data and IP', body: 'Build and Operate work is yours. We do not rent you a seat on our platform.' },
+      { title: 'Async-first', body: 'Written updates by default. Calls when a decision needs a voice.' },
+      { title: 'Free systems audit', body: 'A map of how the business runs, before any build is scoped.' },
+      { title: 'Founder access', body: 'You work with the person who will still be in the work.' },
+    ],
   },
 
   divisions: {
     eyebrow: 'What we do',
     title: 'Four ways we work inside a business.',
     intro:
-      'We embed with businesses in Pakistan and with clients abroad. The work falls into four divisions. A project can start in one and pull in the others once we know what the business actually needs.',
+      'We embed with US businesses first, and with teams in Pakistan when that is the work. A project can start in one division and pull in the others once we know what the operation actually needs.',
     cards: [
       {
         slug: 'build',
@@ -82,14 +162,13 @@ export const CONTENT = {
       {
         slug: 'operate',
         name: 'Operate',
-        title: 'Business Systems & Operations',
+        title: 'Business systems and operations',
         summary: 'Your own system to run the whole business.',
         href: '/services/operate',
       },
     ],
   },
 
-  // id="problem" — old "The problem" anchor.
   philosophy: {
     eyebrow: 'Problems we solve',
     title: 'The work usually starts in one of three places.',
@@ -120,19 +199,18 @@ export const CONTENT = {
     ],
   },
 
-  // id="approach" — How we work. Method is named here, not in the hero.
   systems: {
-    eyebrow: 'Our method: RevOps.',
-    title: 'Embed. Map. Build.\nOptimize. Automate.',
+    eyebrow: 'How we work',
+    title: 'Track. Optimize. Automate.',
     intro:
-      'RevOps, in plain words: we join the business, learn how it really runs, build what it needs, tighten that on real work, and only then let repetitive work run itself.',
+      'We join the business, learn how it really runs, build what it needs, tighten that on real work, and only then let repetitive work run itself. This is a method, not a product name.',
     cards: [
       {
         label: 'Step 01 — Embed',
         title: 'We work inside the business',
         description:
           'We sit with the people who do the work. Not a workshop and a slide. We learn the counters, the inboxes, the exceptions, and the things that never make it into a process document.',
-        outcomes: ['Inside the operation', 'With the people who run it', 'Pakistan and abroad'],
+        outcomes: ['Inside the operation', 'With the people who run it', 'US hours, Pakistan as needed'],
       },
       {
         label: 'Step 02 — Map',
@@ -152,7 +230,7 @@ export const CONTENT = {
         label: 'Step 04 — Optimize',
         title: 'We make it match real work',
         description:
-          'We run what we built on live work and close the gaps. The transaction below is this step: one sale should move through the whole system without someone retyping it.',
+          'We run what we built on live work and close the gaps. One sale should move through the whole system without someone retyping it.',
         outcomes: ['Tested on real work', 'Gaps closed', 'People can trust it'],
         demo: true,
       },
@@ -160,19 +238,43 @@ export const CONTENT = {
         label: 'Step 05 — Automate',
         title: 'Then the repetitive work can run itself',
         description:
-          'Automation comes last. Once the path is trusted, reordering, follow-ups, reconciliation, and reporting can happen without someone pushing them. The same sale, without the extra hands.',
+          'Automation comes last. Once the path is trusted, reordering, follow-ups, reconciliation, and reporting can happen without someone pushing them.',
         outcomes: ['After the foundation holds', 'Repetitive work only', 'People keep the exceptions'],
         demo: true,
       },
     ],
   },
 
-  // id="flow" — kept, and shown with Optimize and Automate.
+  toa: {
+    eyebrow: 'The method',
+    title: 'Track, then optimize, then automate.',
+    steps: [
+      {
+        id: 'track',
+        label: 'Track',
+        title: 'See the work as it happens',
+        body: 'A sale, a ticket, a job, a visit — captured once, in the system the floor already uses.',
+      },
+      {
+        id: 'optimize',
+        label: 'Optimize',
+        title: 'Make the path match the floor',
+        body: 'The same event updates stock, the customer, and the numbers without a second entry.',
+      },
+      {
+        id: 'automate',
+        label: 'Automate',
+        title: 'Let the repetitive steps run',
+        body: 'Reorder flags, follow-ups, and the daily close — only after the path is trusted.',
+      },
+    ],
+  },
+
   flow: {
     eyebrow: 'Optimize and Automate',
     title: 'One sale, one connected system',
     intro:
-      'This is what those two steps look like once a system is trusted. A single transaction moves through without double entry. We do not turn this on before the earlier steps hold.',
+      'This is what those two steps look like once a system is trusted. Sample data, not a client result.',
     steps: [
       { id: '01', label: 'A sale is rung up at the counter' },
       { id: '02', label: 'Stock levels update instantly' },
@@ -182,12 +284,11 @@ export const CONTENT = {
     ],
   },
 
-  // Placeholder structure only. No client names. No unverified numbers.
   work: {
     eyebrow: 'Selected work',
     title: 'Work in motion. Not a trophy wall.',
     intro:
-      'These are the kinds of engagements we are building. Nothing here is a verified public result yet. No client names, and no figures, until both are cleared.',
+      'These are the kinds of engagements we are building. Nothing here is a verified public result. No client names, and no figures, until both are cleared.',
     cards: [
       {
         division: 'Operate',
@@ -196,25 +297,20 @@ export const CONTENT = {
           'An offline exam-grading system for a university exam office. It is in user testing. We are not stating any accuracy as achieved.',
         status: 'In progress',
         href: '/services/operate',
-        // TODO: add verified results and written permission before naming the institution or publishing accuracy, volume, or time saved.
       },
       {
         division: 'Operate',
         title: 'Livestock expenses and inventory',
-        summary:
-          'An expense and inventory system for a livestock operation. The system is still being built.',
+        summary: 'An expense and inventory system for a livestock operation. The system is still being built.',
         status: 'In progress',
         href: '/services/operate',
-        // TODO: add verified results and written permission before naming the operation or publishing any cost, head-count, or time figure.
       },
       {
         division: 'Operate',
         title: 'Pop-up sales and reconciliation',
-        summary:
-          'An offline sales and reconciliation tracker used at live pop-up events.',
+        summary: 'An offline sales and reconciliation tracker used at live pop-up events.',
         status: 'In progress',
         href: '/services/operate',
-        // TODO: confirm whether this is cleared as a result. Add permission and real figures only after they are verified. Status is "In progress" because no public result is approved.
       },
       {
         division: 'Build',
@@ -223,7 +319,6 @@ export const CONTENT = {
           'A product-discovery platform for an industrial manufacturer: a catalog with a scoring-based selector.',
         status: 'Concept',
         href: '/services/build',
-        // TODO: confirm if this engagement is underway or only scoped. Add permission and verified outcomes before publishing. Marked Concept until then.
       },
       {
         division: 'Design',
@@ -232,21 +327,17 @@ export const CONTENT = {
           'A zero-downtime storefront migration and conversion revamp for an established skincare retailer.',
         status: 'Concept',
         href: '/services/design',
-        // TODO: confirm launch state. Do not publish uptime, conversion, or revenue figures until they are verified and permitted. Marked Concept until then.
       },
       {
         division: 'Grow',
         title: 'Repair-shop lead tracking',
-        summary:
-          'A lead-generation and tracking stack for a US collision repair shop.',
+        summary: 'A lead-generation and tracking stack for a US collision repair shop.',
         status: 'Concept',
         href: '/services/grow',
-        // TODO: confirm this is an active engagement. Add permission and verified lead or job figures only after they exist. Marked Concept until then.
       },
     ],
   },
 
-  // id="compare" — old custom-vs-off-the-shelf anchor. Ownership promise is not here.
   compare: {
     eyebrow: 'Why Insurgo',
     title: 'Built around the business, not dropped on top of it.',
@@ -271,14 +362,43 @@ export const CONTENT = {
           'We learn how you already work',
           'Only the parts this business needs',
           'Systems, software, design, and growth on one team',
-          'The same method in Pakistan and internationally',
+          'US-first, with Pakistan as a secondary audience',
           'Automation only after the foundation is trusted',
         ],
       },
     ],
   },
 
-  // Shown on Build and Operate pages only.
+  calculator: {
+    eyebrow: 'Estimate',
+    title: 'Time you spend on retyping, in your numbers.',
+    intro:
+      'This is an estimate from the numbers you type, not a case study. We do not store it.',
+    hoursLabel: 'Hours per week on retyping or chasing',
+    rateLabel: 'What an hour of that time is worth (USD)',
+    result: 'Estimated hours a year, and a dollar figure at the rate you entered.',
+    disclaimer: 'Estimate only. Not a quote, not a guaranteed saving, not a client result.',
+  },
+
+  beforeAfter: {
+    eyebrow: 'What changes',
+    title: 'The same sale, with and without a connected path.',
+    beforeLabel: 'Before',
+    afterLabel: 'After',
+    before: [
+      'Sale written on paper or in a chat',
+      'Stock updated later, if someone remembers',
+      'Customer history lives in someone’s head',
+      'The owner sees numbers at the end of the week',
+    ],
+    after: [
+      'Sale captured once at the counter',
+      'Stock, customer, and the till update together',
+      'Low stock raises a flag instead of a surprise',
+      'The owner can see the day while it is still the day',
+    ],
+  },
+
   builder: {
     eyebrow: 'Build and Operate',
     title: 'Your own system to run the whole business.',
@@ -295,34 +415,67 @@ export const CONTENT = {
     title: 'An embedded tech team, not a pile of vendors.',
     paragraphs: [
       'Insurgo Systems works inside a client’s business. We learn how it actually runs, build what it needs, optimize it, then automate it.',
-      'We work with businesses in Pakistan and with international clients. The method does not change with the time zone.',
+      'We work with US businesses first. We also work with teams in Pakistan. The method does not change with the time zone.',
     ],
     tagline: 'Built, Not Rented, Convenience Granted.',
   },
 
   founding: {
     eyebrow: 'Founding clients',
-    title: 'A free systems audit, for founding clients.',
+    title: 'A free systems audit.',
     paragraphs: [
-      'We are taking a small number of founding clients. The systems audit is free for them: a map of how the business runs and where a system, a build, a design, or a growth plan would help.',
+      'The systems audit is free: a map of how the business runs and where a system, a build, a design, or a growth plan would help. You keep the map either way. No countdown, no discount theater.',
     ],
-    points: ['Free systems audit', 'You keep the map either way'],
-    cta: { label: 'Start a Project', href: '/#contact' },
+    points: ['Free systems audit', 'You keep the map either way', 'No fake scarcity'],
+    cta: { label: 'Book a free audit', href: '/#intake' },
   },
 
   chat: {
-    eyebrow: 'Try it',
-    title: 'Describe your business. See the system.',
+    eyebrow: 'AI assistant',
+    title: 'See your system.',
     intro:
-      'Tell the assistant what you run and where it hurts. It’ll sketch the kind of system we’d build — how it would track your operation, and what we’d automate once it’s proven.',
+      'Describe the business and where it hurts. This is an AI assistant, not a quote. It sketches a system the way we would talk about one. No pricing promises.',
     placeholder: 'e.g. I run a hardware store and keep losing track of stock…',
     prompts: [
-      'I run a retail shop and can’t track inventory',
+      'I run a retail shop and cannot track inventory',
       'How would you systemize a busy cafe?',
       'What could you automate for a repair business?',
     ],
     sampleResponse:
-      'A system for that might look like:\n\nPoint of sale → live inventory → low-stock reorder alerts → supplier orders → customer history → owner dashboard\n\nWe’d build and validate that first, then automate the reordering and daily reporting so it runs on its own.',
+      'A system for that might look like:\n\nPoint of sale → live inventory → low-stock reorder alerts → supplier orders → customer history → owner dashboard\n\nWe would build and validate that first, then automate the reordering and daily reporting so it runs on its own. If you want a human next step, book a free systems audit.',
+    handoff: 'Book a free audit with this transcript',
+    storageNote: 'This chat is stored in your browser only. Clear site data to remove it.',
+  },
+
+  intake: {
+    eyebrow: 'Free systems audit',
+    title: 'Tell us the business. We will map it.',
+    intro:
+      'Name, what you run, the biggest pain, and how to reach you. We reply with a time. Mailto is the backup if the form cannot send.',
+    fields: {
+      name: 'Your name',
+      businessType: 'Business type',
+      pain: 'Biggest pain right now',
+      contactPref: 'How should we reach you?',
+      email: 'Email',
+      phone: 'Phone',
+    },
+    types: [
+      { id: 'cafe', label: 'Cafe' },
+      { id: 'retail', label: 'Retail' },
+      { id: 'repair', label: 'Repair' },
+      { id: 'clinic', label: 'Clinic' },
+      { id: 'other', label: 'Other' },
+    ],
+    prefs: [
+      { id: 'email', label: 'Email' },
+      { id: 'whatsapp', label: 'WhatsApp' },
+      { id: 'call', label: 'Call' },
+    ],
+    submit: 'Request the audit',
+    success: 'Thanks. We will reply with a time for a free systems audit.',
+    error: 'Something did not send. Email hello@insurgo.systems with the same details.',
+    honeypot: 'company',
   },
 
   faq: {
@@ -335,7 +488,7 @@ export const CONTENT = {
       },
       {
         q: 'Where do you work?',
-        a: 'With businesses in Pakistan and with international clients. We embed either way — on site when that is what the work needs, and alongside the team when it does not.',
+        a: 'US businesses first. We also work with teams in Pakistan. We embed either way — on site when that is what the work needs, and alongside the team when it does not.',
       },
       {
         q: 'Do I own what you build?',
@@ -347,31 +500,44 @@ export const CONTENT = {
       },
       {
         q: 'How do you price?',
-        a: 'We do not publish rates. After we understand the business, we scope the first piece. Founding clients get a free systems audit. There is no public rate card yet.',
+        a: 'We do not publish rates. After we understand the business, we scope the first piece. The systems audit is free. There is no public rate card yet.',
       },
       {
         q: 'How do we start?',
-        a: 'Start a project and tell us the business, what hurts, and the timing. If you are a founding client, the next step can be the free systems audit.',
+        a: 'Book a free audit. Tell us the business, what hurts, and how to reach you. Chat is a way to see the kind of system we would sketch — it is not the intake.',
       },
     ],
   },
 
   cta: {
     eyebrow: 'Next step',
-    headline: 'Tell us what the business needs.',
+    headline: 'Book a free systems audit.',
     subtext:
-      'Share the business, the timing, and a short brief. We reply with how we would start.',
-    note: 'Founding clients get the free systems audit.',
-    primary: { label: 'Start a Project', href: '/#contact' },
-    // How we price is intentionally not a nav item and has no numbers.
-    // TODO: publish a starting price only after it is approved. Do not invent one.
+      'Share the business, the biggest pain, and how to reach you. We reply with a time. The chat above is a demo, not the request.',
+    note: 'No public rate card. No fake deadline.',
+    primary: { label: 'Book a free audit', href: '/#intake' },
     pricing:
       'How we price: we scope the first piece after we understand the business. No public rate card yet.',
   },
 
+  demo: {
+    eyebrow: 'Sample dashboard',
+    title: 'A POS and inventory sandbox.',
+    intro:
+      'Fake data, in this browser. Reset anytime. This is not a client system and it does not talk to a backend.',
+    reset: 'Reset sample data',
+  },
+
+  legal: {
+    privacyTitle: 'Privacy',
+    termsTitle: 'Terms',
+    cookieNote:
+      'We do not run a marketing pixel by default. Chat messages stay in your browser. Intake submissions go to our API so we can reply.',
+  },
+
   footer: {
     tagline: 'Built, Not Rented, Convenience Granted.',
-    blurb: 'Embedded tech for systems, software, design, and growth.',
+    blurb: 'Embedded tech for systems, software, design, and growth. US-first.',
     columns: [
       {
         heading: 'Services',
@@ -387,7 +553,9 @@ export const CONTENT = {
         links: [
           { label: 'Work', href: '/#work' },
           { label: 'About', href: '/#about' },
-          { label: 'Contact', href: '/#contact' },
+          { label: 'Demo', href: '/demo' },
+          { label: 'Privacy', href: '/privacy' },
+          { label: 'Terms', href: '/terms' },
           { label: 'Email', href: 'mailto:hello@insurgo.systems' },
         ],
       },
@@ -419,10 +587,10 @@ export const SERVICES = {
     promise: true,
     metaTitle: 'Build | Insurgo Systems',
     description:
-      'Custom software and automation from Insurgo Systems, built after we learn how the business actually runs.',
+      'Custom software and automation from Insurgo Systems, built after we learn how the US business actually runs.',
     problem:
       'A team has a job that spreadsheets and rented tools only half cover. They keep retyping, exporting, and hoping the numbers still match.',
-    who: 'Operators and teams who need software for a specific job, in Pakistan or abroad, and who want to own what gets built.',
+    who: 'Operators and teams who need software for a specific job, in the US or in Pakistan, and who want to own what gets built.',
     receives: [
       'A map of the job the software has to support',
       'The first working piece of custom software or automation',
@@ -448,7 +616,6 @@ export const SERVICES = {
     ],
     timeline:
       'There is no public timeline. The first piece is small enough to use. Later software follows once that piece is trusted.',
-    // TODO: add a real timeline only when delivery ranges are approved. Do not invent weeks.
     faqs: [
       {
         q: 'Is this a ready-made product?',
@@ -474,7 +641,7 @@ export const SERVICES = {
       'Websites, Shopify and online stores, branding, and AI creative from Insurgo Systems, after we learn the business.',
     problem:
       'The site, the store, or the brand was assembled from pieces that do not describe how the business actually sells.',
-    who: 'Businesses that need a website, a Shopify or other online store, a brand, or creative — product visuals, ad creative, and content at scale — that matches the operation.',
+    who: 'US and Pakistan businesses that need a website, a Shopify or other online store, a brand, or creative that matches the operation.',
     receives: [
       'A clear picture of what the design has to support',
       'The site, store, brand, or creative we agreed to make',
@@ -500,7 +667,6 @@ export const SERVICES = {
     ],
     timeline:
       'There is no public timeline. Scope comes after we learn the business, and the first ship is the piece you need in market.',
-    // TODO: add a real timeline only when delivery ranges are approved. Do not invent weeks.
     faqs: [
       {
         q: 'Do you only design marketing sites?',
@@ -526,7 +692,7 @@ export const SERVICES = {
       'Digital marketing from Insurgo Systems: campaigns, Meta ads, and social, planned after we learn the business.',
     problem:
       'Money is going into ads and posts, but the business cannot see which conversations become work, or whether it can handle more of them.',
-    who: 'Businesses in Pakistan and abroad that need campaigns, Meta ads, or social tied to real capacity — not a content calendar for its own sake.',
+    who: 'US businesses, and teams in Pakistan, that need campaigns, Meta ads, or social tied to real capacity — not a content calendar for its own sake.',
     receives: [
       'A read on what the operation can actually support',
       'The campaigns, Meta ads, or social we agreed to run',
@@ -541,8 +707,7 @@ export const SERVICES = {
       },
       {
         title: 'We run the work and watch what comes back',
-        description:
-          'We track conversations through to the operation. Vanity activity is not the point.',
+        description: 'We track conversations through to the operation. Vanity activity is not the point.',
       },
       {
         title: 'We keep what produces real conversations',
@@ -552,7 +717,6 @@ export const SERVICES = {
     ],
     timeline:
       'There is no public timeline or performance promise. We start once we know what the business can deliver.',
-    // TODO: add a real timeline only when it is approved. Do not invent ROAS, CPL, or lead counts.
     faqs: [
       {
         q: 'Do you guarantee leads or sales?',
@@ -571,15 +735,15 @@ export const SERVICES = {
   operate: {
     slug: 'operate',
     name: 'Operate',
-    title: 'Business Systems & Operations',
+    title: 'Business systems and operations',
     promise: true,
     fullest: true,
     metaTitle: 'Operate | Insurgo Systems',
     description:
       'Business systems and operations from Insurgo Systems. Your own system to run the whole business, built around how you work.',
     problem:
-      'The business runs, but nobody can see it. A till that does not talk to stock. Orders in a chat. A spreadsheet someone updates when they remember. Cash that only becomes clear when the accountant asks. You cannot fix what you cannot see, and you cannot automate what you cannot measure.',
-    who: 'Owners and operators — shops, service businesses, offices, and field teams in Pakistan and internationally — who need one system that reflects how they already work, and who want to own it.',
+      'The business runs, but nobody can see it. A till that does not talk to stock. Orders in a chat. A spreadsheet someone updates when they remember. You cannot fix what you cannot see, and you cannot automate what you cannot measure.',
+    who: 'Owners and operators — shops, service businesses, offices, and field teams in the US and in Pakistan — who need one system that reflects how they already work, and who want to own it.',
     receives: [
       'A map of how the operation actually runs, exceptions included',
       'Your own system to run the whole business: the first slice live, then the rest as it proves out',
@@ -605,7 +769,7 @@ export const SERVICES = {
       {
         title: 'Optimize',
         description:
-          'We run it on real work until the screen matches the floor. One sale should update stock, the customer, and the dashboard without anyone retyping it.',
+          'We run it on live work until the screen matches the floor. One sale should update stock, the customer, and the dashboard without anyone retyping it.',
       },
       {
         title: 'Automate',
@@ -614,8 +778,7 @@ export const SERVICES = {
       },
     ],
     timeline:
-      'There is no public timeline. We start with the most broken slice, put it into use, and expand only after that slice is trusted. A free systems audit is available to founding clients before any of this is scoped.',
-    // TODO: add a real timeline only when delivery ranges are approved. Do not invent weeks or a price.
+      'There is no public timeline. We start with the most broken slice, put it into use, and expand only after that slice is trusted. A free systems audit is available before any of this is scoped.',
     faqs: [
       {
         q: 'Is this an off-the-shelf suite with our name on it?',
@@ -627,7 +790,7 @@ export const SERVICES = {
       },
       {
         q: 'What is the free audit?',
-        a: 'For founding clients, a systems audit maps how the business runs and where a system would help. You keep the map either way. There is no published package price.',
+        a: 'A systems audit maps how the business runs and where a system would help. You keep the map either way. There is no published package price.',
       },
       {
         q: 'Can the system work offline?',
@@ -638,3 +801,38 @@ export const SERVICES = {
 };
 
 export const SERVICE_LIST = ['build', 'design', 'grow', 'operate'];
+
+export function faqJsonLd(items = CONTENT.faq.items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
+export function orgJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+        email: SITE.email,
+        sameAs: [SITE.linkedin, SITE.instagram],
+      },
+      {
+        '@type': 'ProfessionalService',
+        name: SITE.name,
+        url: SITE.url,
+        email: SITE.email,
+        areaServed: ['US', 'PK'],
+        description: SITE.description,
+      },
+    ],
+  };
+}
