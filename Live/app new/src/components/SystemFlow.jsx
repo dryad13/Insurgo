@@ -11,7 +11,6 @@ export default function SystemFlow({ embedded = false, highlighted = true }) {
         <div className="section-heading">
           <motion.div
             className="eyebrow"
-            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.5 }}
@@ -20,7 +19,6 @@ export default function SystemFlow({ embedded = false, highlighted = true }) {
           </motion.div>
           <motion.h2
             className="display"
-            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.6, delay: 0.05 }}
@@ -29,7 +27,6 @@ export default function SystemFlow({ embedded = false, highlighted = true }) {
           </motion.h2>
           <motion.p
             className="body-lg"
-            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -50,7 +47,6 @@ export default function SystemFlow({ embedded = false, highlighted = true }) {
           {steps.map((step, i) => (
             <motion.div
               key={step.id}
-              initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={viewOnce}
               transition={{ duration: 0.5, delay: 0.08 * i }}

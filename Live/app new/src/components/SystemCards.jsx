@@ -23,12 +23,11 @@ export default function SystemCards() {
   }
 
   return (
-    <section id="approach" className="section">
+    <section id="process" className="section">
       <div className="container">
         <div className="section-heading">
           <motion.div
             className="eyebrow"
-            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.5 }}
@@ -37,7 +36,6 @@ export default function SystemCards() {
           </motion.div>
           <motion.h2
             className="display"
-            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.6, delay: 0.05 }}
@@ -48,7 +46,6 @@ export default function SystemCards() {
           {intro && (
             <motion.p
               className="body-lg"
-              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewOnce}
               transition={{ duration: 0.6, delay: 0.1 }}
