@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import cors from 'cors';
 import qrcode from 'qrcode';
@@ -9,14 +10,63 @@ import makeWASocket, {
 } from '@whiskeysockets/baileys';
 
 const PORT = Number(process.env.PORT || process.env.WA_BRIDGE_PORT || 8787);
-const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || '*';
+const PRODUCTION_ORIGIN = 'https://insurgo.systems';
 const AUTH_DIR = process.env.WA_AUTH_DIR || './auth';
 const WEBHOOK_URL = process.env.WA_INBOUND_WEBHOOK_URL || '';
+const BRIDGE_SECRET = process.env.WA_BRIDGE_SECRET || '';
+
+function allowedOrigins() {
+  const extras = String(process.env.FRONTEND_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const set = new Set([PRODUCTION_ORIGIN, ...extras]);
+  if (process.env.NODE_ENV === 'development') {
+    set.add('http://localhost:4321');
+    set.add('http://127.0.0.1:4321');
+    set.add('http://localhost:4327');
+    set.add('http://127.0.0.1:4327');
+    set.add('http://localhost:8888');
+    set.add('http://localhost:5174');
+  }
+  return set;
+}
+
+function secretsEqual(provided, expected) {
+  if (!expected || !provided) return false;
+  const a = Buffer.from(String(provided));
+  const b = Buffer.from(String(expected));
+  if (a.length !== b.length) {
+    timingSafeEqual(Buffer.alloc(b.length), b);
+    return false;
+  }
+  return timingSafeEqual(a, b);
+}
+
+function requireBridgeSecret(req, res, next) {
+  if (!BRIDGE_SECRET) {
+    return res.status(401).json({
+      error: 'WhatsApp bridge is locked (WA_BRIDGE_SECRET is not configured).',
+    });
+  }
+  const provided =
+    req.get('x-wa-bridge-secret') ||
+    String(req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!secretsEqual(provided, BRIDGE_SECRET)) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  return next();
+}
 
 const app = express();
 app.use(
   cors({
-    origin: FRONTEND_ORIGIN === '*' ? true : FRONTEND_ORIGIN,
+    origin(origin, cb) {
+      if (!origin) return cb(null, true);
+      const allowed = allowedOrigins();
+      if (allowed.has(origin)) return cb(null, true);
+      return cb(null, false);
+    },
     credentials: true,
   }),
 );
@@ -151,11 +201,11 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'insurgo-whatsapp-bridge' });
 });
 
-app.get('/status', (_req, res) => {
+app.get('/status', requireBridgeSecret, (_req, res) => {
   res.json(getStatusPayload());
 });
 
-app.post('/connect', async (_req, res) => {
+app.post('/connect', requireBridgeSecret, async (_req, res) => {
   try {
     await startSocket({ force: !sock });
     res.json({ ok: true, ...getStatusPayload() });
@@ -164,7 +214,7 @@ app.post('/connect', async (_req, res) => {
   }
 });
 
-app.get('/qr', async (_req, res) => {
+app.get('/qr', requireBridgeSecret, async (_req, res) => {
   if (!currentQr) {
     return res.status(404).json({ error: 'QR not available right now' });
   }
@@ -176,7 +226,7 @@ app.get('/qr', async (_req, res) => {
   }
 });
 
-app.post('/send', async (req, res) => {
+app.post('/send', requireBridgeSecret, async (req, res) => {
   try {
     const to = toJid(req.body?.to);
     const text = String(req.body?.text || '').trim();
@@ -194,7 +244,7 @@ app.post('/send', async (req, res) => {
   }
 });
 
-app.get('/events', (req, res) => {
+app.get('/events', requireBridgeSecret, (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');

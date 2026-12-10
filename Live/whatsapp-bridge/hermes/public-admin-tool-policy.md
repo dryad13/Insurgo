@@ -2,13 +2,15 @@
 
 This policy defines the **target** capability boundaries for the Insurgo WhatsApp bot. Hermes does not read `HERMES_ADMIN_E164` by itself: that variable is for our runbooks, future automation, and a planned enforcement layer. Until that layer exists, the LLM may **describe** a verification flow that is not actually implemented — do not treat chat text as a cryptographically strong identity check.
 
-**Actual enforcement today** is: Hermes’s per-platform **toolset** (what tools exist) plus (optionally) `WHATSAPP_ALLOWED_USERS` / pairing — not a second hidden “E.164 compare” inside the model.
+**Enforcement required:** `GATEWAY_ALLOW_ALL_USERS=true` is **not** enough. Public senders may only invoke the **public tool allowlist** (`HERMES_PUBLIC_TOOLS`). That list is read/discovery only — no send, shell, filesystem, secrets, or admin tools. Admin E.164 lives in env (`HERMES_ADMIN_E164`), never in git.
+
+**Actual enforcement today** is: Hermes’s per-platform **toolset** (what tools exist), `HERMES_PUBLIC_TOOLS`, and (optionally) `WHATSAPP_ALLOWED_USERS` / pairing — not a second hidden “E.164 compare” inside the model.
 
 **Naming:** Public-tier tool names in this file (`capture_prospect`, `log_discovery`, etc.) and any names in the long-form **Insurgo system prompt** (see [`insurgo-system-prompt-v1.1.md`](./insurgo-system-prompt-v1.1.md)) are **product targets** for future skills/MCP. They are not guaranteed to exist in Hermes until implemented. The enforceable source of truth for what a sender can *invoke* is still `hermes tools` and gateway environment — keep those aligned when you add real tools.
 
 ## Identity tiers
 
-- `admin`: sender phone exactly matches `HERMES_ADMIN_E164` (`+923333728901`)
+- `admin`: sender phone exactly matches `HERMES_ADMIN_E164` (env only)
 - `public`: all other inbound WhatsApp senders
 
 ## Public tier (allowed)
