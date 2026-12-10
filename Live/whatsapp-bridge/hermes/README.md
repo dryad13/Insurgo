@@ -14,8 +14,8 @@ This runbook is the production path for Insurgo's Phase 1 rollout.
 
 - Render account and project
 - OpenRouter API key
-- WhatsApp number to pair (Insurgo: `+1 686 204-6914`)
-- Admin phone (Pakistan master): `+923333728901`
+- WhatsApp number to pair (`PUBLIC_WHATSAPP_E164` / Render env — do not commit live numbers)
+- Admin phone (`HERMES_ADMIN_E164` in Render env)
 
 ## 1) Render service setup
 
@@ -34,16 +34,17 @@ Start from [`./.env.render.example`](./.env.render.example) and set real values 
 
 - `OPENROUTER_API_KEY`
 - `WHATSAPP_ENABLED=true`
-- `GATEWAY_ALLOW_ALL_USERS=true` (open public ingress)
-- `HERMES_ADMIN_E164=+923333728901` (admin override)
+- `GATEWAY_ALLOW_ALL_USERS=true` (opens pairing only — **not** full tool access)
+- `HERMES_PUBLIC_TOOLS=capture_prospect,log_discovery,send_booking_link,mark_status,escalate_to_human`
+- `HERMES_ADMIN_E164` (admin override, env only)
 - `WHATSAPP_ALLOWED_USERS` optional (admins/operators only when needed)
 - `HERMES_HOME`
 - `XDG_CONFIG_HOME`
 
 Role behavior:
 
-- Unknown/public numbers: restricted discovery toolset only.
-- `+923333728901`: full admin toolset.
+- Unknown/public numbers: `HERMES_PUBLIC_TOOLS` only (read/discovery).
+- Number matching `HERMES_ADMIN_E164`: full admin toolset.
 - Any extra numbers in allowlist: operator access as explicitly configured.
 - Policy source of truth: [`public-admin-tool-policy.md`](./public-admin-tool-policy.md)
 
