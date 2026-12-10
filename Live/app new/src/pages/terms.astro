@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../content.js';
+---
+
+<Base title={`Terms | ${SITE.name}`} description="Terms for using the Insurgo Systems website and requesting an audit." path="/terms">
+  <main class="section" style="padding-top: clamp(72px, 10vw, 120px)">
+    <div class="container" style="max-width: 720px">
+      <p class="eyebrow">Legal</p>
+      <h1 class="display" style="margin-top: 12px">Terms</h1>
+      <div class="legal-copy">
+        <p>
+          These terms cover the public website at insurgo.systems, the AI assistant demo, and the
+          free systems-audit intake. A paid engagement gets its own statement of work.
+        </p>
+        <h2 class="h3">The site is information, not a contract</h2>
+        <p>
+          Copy on this site describes how we work. It is not a proposal, not a price, and not a
+          guarantee. We do not publish rates. Sample data in the hero, calculator, and /demo is
+          labeled as such and is not a client result.
+        </p>
+        <h2 class="h3">AI assistant</h2>
+        <p>
+          The chat is a demonstration of how we think about systems. Replies can be wrong. They are
+          not legal, financial, or operational advice, and they are not a quote. If the live endpoint
+          is down, you may see a sample response.
+        </p>
+        <h2 class="h3">Intake</h2>
+        <p>
+          Submitting the audit form asks us to reply. It does not create a paid engagement. You can
+          also email {SITE.email}.
+        </p>
+        <h2 class="h3">Acceptable use</h2>
+        <p>
+          Do not abuse the chat or intake endpoints (flooding, scraping keys, injecting prompts to
+          extract secrets). We rate-limit and may block IPs that do.
+        </p>
+        <h2 class="h3">Ownership</h2>
+        <p>
+          The marketing site, brand, and this copy belong to Insurgo Systems. Custom systems and
+          custom software built under a Build or Operate engagement are owned by the client, as
+          written in that engagement.
+        </p>
+        <h2 class="h3">Contact</h2>
+        <p>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+    </div>
+  </main>
+</Base>

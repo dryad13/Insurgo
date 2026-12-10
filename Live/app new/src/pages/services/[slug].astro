@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTENT, SERVICE_LIST, SERVICES, SITE, faqJsonLd, orgJsonLd } from '../../content.js';
+import BuilderMindset from '../../components/BuilderMindset.jsx';
+
+export function getStaticPaths() {
+  return SERVICE_LIST.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const service = SERVICES[slug];
+const related = SERVICE_LIST.filter((item) => item !== service.slug).map((item) => SERVICES[item]);
+const jsonLd = [orgJsonLd(), faqJsonLd(service.faqs)];
+---
+
+<Base
+  title={service.metaTitle}
+  description={service.description}
+  path={`/services/${service.slug}`}
+  jsonLd={jsonLd}
+>
+  <main>
+    <section class="section" style="padding-top: clamp(72px, 10vw, 120px)">
+      <div class="container" style="max-width: 860px">
+        <p class="eyebrow" style="margin-bottom: 16px">{service.name}</p>
+        <h1 class="display">{service.title}</h1>
+        <p class="body-lg" style="margin-top: 20px; color: var(--text-tertiary); max-width: 62ch">
+          {service.problem}
+        </p>
+        <a href="/#intake" class="btn btn-primary btn-arrow" style="margin-top: 28px">
+          Book a free audit
+        </a>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="container" style="max-width: 860px; display: flex; flex-direction: column; gap: 28px">
+        <article class="card">
+          <h2 class="h3">Who it is for</h2>
+          <p class="body" style="margin-top: 12px; color: var(--text-tertiary)">{service.who}</p>
+        </article>
+
+        <article>
+          <h2 class="h3">What you receive</h2>
+          <ul class="plain-list" style="margin-top: 12px">
+            {service.receives.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+
+        <article>
+          <h2 class="h3">Process</h2>
+          <ol class="plain-list numbered" style="margin-top: 12px">
+            {service.process.map((step) => (
+              <li>
+                <strong style="color: var(--text-primary); font-weight: 590">{step.title}</strong>
+                <span style="display: block; color: var(--text-tertiary); margin-top: 4px">{step.description}</span>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article class="card">
+          <h2 class="h3">Timeline</h2>
+          <p class="body" style="margin-top: 12px; color: var(--text-tertiary)">{service.timeline}</p>
+        </article>
+
+        <article class="card">
+          <h2 class="h3">Starting price</h2>
+          <p class="body" style="margin-top: 12px; color: var(--text-tertiary)">{CONTENT.cta.pricing}</p>
+        </article>
+
+        {service.promise && <BuilderMindset />}
+
+        <article>
+          <h2 class="h3">FAQ</h2>
+          {service.faqs.map((item) => (
+            <div style="border-top: 1px solid var(--border-subtle); padding: 16px 0">
+              <h3 class="h3" style="font-size: 17px">{item.q}</h3>
+              <p class="body" style="margin-top: 8px; color: var(--text-tertiary)">{item.a}</p>
+            </div>
+          ))}
+        </article>
+
+        <article>
+          <h2 class="h3">Other divisions</h2>
+          <div class="card-grid" style="margin-top: 16px">
+            {related.map((item) => (
+              <a href={`/services/${item.slug}`} class="card" style="text-decoration: none">
+                <span class="mono" style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">
+                  {item.name}
+                </span>
+                <p class="body" style="margin-top: 8px; color: var(--text-secondary)">{item.title}</p>
+              </a>
+            ))}
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</Base>
