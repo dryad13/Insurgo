@@ -14,7 +14,6 @@ export default function FAQ() {
         <div className="section-heading">
           <motion.div
             className="eyebrow"
-            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.5 }}
@@ -23,7 +22,6 @@ export default function FAQ() {
           </motion.div>
           <motion.h2
             className="display"
-            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.6, delay: 0.05 }}
