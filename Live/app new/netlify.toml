@@ -1,5 +1,6 @@
-# Netlify config for the Insurgo v2 app.
-# Point your Netlify site's "Base directory" at "app new" and this file takes over.
+# Leftover local/dev config. Production is Render (static site + insurgo-api web service).
+# `npx netlify-cli dev` can still run the functions in netlify/functions against the
+# shared handlers in api/lib. Do not point insurgo.systems at Netlify.
 
 [build]
   publish = "dist"
@@ -9,18 +10,12 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# SPA fallback so deep links (e.g. /flow) return the app.
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
 [dev]
   command = "npm run dev"
   port = 8888
-  targetPort = 5174
+  targetPort = 4321
