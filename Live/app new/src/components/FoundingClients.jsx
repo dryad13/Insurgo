@@ -11,7 +11,6 @@ export default function FoundingClients() {
     <section id="founding" className="section">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewOnce}
           transition={{ duration: 0.6 }}

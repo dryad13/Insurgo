@@ -1,17 +1,16 @@
 import { motion } from 'framer-motion';
 import { CONTENT } from '../content.js';
-import ContactForm from './ContactForm.jsx';
+import IntakeForm from './IntakeForm.jsx';
 
 const viewOnce = { once: true, margin: '-80px 0px' };
 
 export default function FinalCTA() {
-  const { eyebrow, headline, subtext, note, primary, pricing } = CONTENT.cta;
+  const { eyebrow, headline, subtext, note, pricing } = CONTENT.cta;
 
   return (
-    <section id="contact" className="section" style={{ paddingBottom: 'clamp(48px, 8vw, 96px)' }}>
+    <section id="intake" className="section" style={{ paddingBottom: 'clamp(48px, 8vw, 96px)' }}>
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewOnce}
           transition={{ duration: 0.6 }}
@@ -29,21 +28,6 @@ export default function FinalCTA() {
             overflow: 'hidden',
           }}
         >
-          <div
-            aria-hidden
-            style={{
-              position: 'absolute',
-              top: -120,
-              right: -120,
-              width: 320,
-              height: 320,
-              borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(251,12,12,0.22) 0%, transparent 60%)',
-              filter: 'blur(40px)',
-              pointerEvents: 'none',
-            }}
-          />
-
           <div className="eyebrow">{eyebrow}</div>
           <h2 className="display" style={{ maxWidth: '18ch' }}>
             {headline}
@@ -56,16 +40,13 @@ export default function FinalCTA() {
               {note}
             </p>
           )}
-          <a href="#contact-form" className="btn btn-primary btn-arrow">
-            {primary.label}
-          </a>
           {pricing && (
             <p className="small" style={{ maxWidth: '62ch' }}>
               {pricing}
             </p>
           )}
           <div style={{ width: '100%', marginTop: 8 }}>
-            <ContactForm />
+            <IntakeForm />
           </div>
         </motion.div>
       </div>
