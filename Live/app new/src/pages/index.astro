@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTENT, faqJsonLd, orgJsonLd, SITE } from '../content.js';
+import Hero from '../components/Hero.jsx';
+import TrustStrip from '../components/TrustStrip.jsx';
+import Divisions from '../components/Divisions.jsx';
+import Philosophy from '../components/Philosophy.jsx';
+import ToaStory from '../components/ToaStory.jsx';
+import SystemCards from '../components/SystemCards.jsx';
+import IndustryTabs from '../components/IndustryTabs.jsx';
+import BeforeAfter from '../components/BeforeAfter.jsx';
+import TimeCalculator from '../components/TimeCalculator.jsx';
+import SelectedWork from '../components/SelectedWork.jsx';
+import Compare from '../components/Compare.jsx';
+import FAQ from '../components/FAQ.jsx';
+import FoundingClients from '../components/FoundingClients.jsx';
+import ChatShowcase from '../components/ChatShowcase.jsx';
+import About from '../components/About.jsx';
+import FinalCTA from '../components/FinalCTA.jsx';
+
+const jsonLd = [orgJsonLd(), faqJsonLd(CONTENT.faq.items)];
+---
+
+<Base title={SITE.title} description={SITE.description} path="/" jsonLd={jsonLd}>
+  <main>
+    <Hero client:visible />
+    <TrustStrip />
+    <Divisions />
+    <Philosophy />
+    <ToaStory />
+    <SystemCards client:visible />
+    <IndustryTabs client:visible />
+    <BeforeAfter client:visible />
+    <TimeCalculator client:visible />
+    <SelectedWork />
+    <Compare />
+    <FAQ client:load />
+    <FoundingClients />
+    <ChatShowcase client:visible />
+    <About />
+    <FinalCTA client:visible />
+  </main>
+</Base>

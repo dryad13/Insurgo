@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../content.js';
+import AdminPanel from '../components/AdminPanel.jsx';
+---
+
+<Base
+  title={`Admin | ${SITE.name}`}
+  description="Internal WhatsApp bridge controls. Not linked from the public site."
+  path="/admin"
+>
+  <main class="section" style="padding-top: clamp(72px, 10vw, 120px)">
+    <div class="container" style="max-width: 720px">
+      <p class="eyebrow">Internal</p>
+      <h1 class="display" style="margin-top: 12px">WhatsApp admin</h1>
+      <p class="body" style="margin-top: 16px; color: var(--text-tertiary)">
+        This page is not in the public navigation. Every action requires the admin token from
+        environment configuration. The query-string gate is gone.
+      </p>
+      <AdminPanel client:load />
+    </div>
+  </main>
+</Base>

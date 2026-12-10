@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../content.js';
+---
+
+<Base title={`Not found | ${SITE.name}`} description="That page is not on insurgo.systems." path="/404">
+  <main class="section" style="padding-top: clamp(72px, 10vw, 120px)">
+    <div class="container" style="max-width: 640px">
+      <p class="eyebrow">404</p>
+      <h1 class="display" style="margin-top: 12px">That page is not on this site.</h1>
+      <p class="body" style="margin-top: 16px; color: var(--text-tertiary)">
+        Build, Design, Grow, and Operate are the four divisions. Or go home and book a free audit.
+      </p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px">
+        <a href="/" class="btn btn-primary">Home</a>
+        <a href="/#services" class="btn btn-ghost">Services</a>
+      </div>
+    </div>
+  </main>
+</Base>
