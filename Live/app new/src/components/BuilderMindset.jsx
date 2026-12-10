@@ -21,7 +21,6 @@ export default function BuilderMindset() {
         <div>
           <motion.div
             className="eyebrow"
-            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.5 }}
@@ -32,7 +31,6 @@ export default function BuilderMindset() {
 
           <motion.h2
             className="display"
-            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.6, delay: 0.05 }}
@@ -41,7 +39,6 @@ export default function BuilderMindset() {
           </motion.h2>
 
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewOnce}
             transition={{ duration: 0.6, delay: 0.15 }}
@@ -57,7 +54,6 @@ export default function BuilderMindset() {
 
         {/* Stack diagram */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewOnce}
           transition={{ duration: 0.6, delay: 0.2 }}

@@ -11,7 +11,6 @@ export default function About() {
       <div className="container" style={{ maxWidth: 800 }}>
         <motion.div
           className="eyebrow"
-          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewOnce}
           transition={{ duration: 0.5 }}
@@ -21,7 +20,6 @@ export default function About() {
         </motion.div>
         <motion.h2
           className="display"
-          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewOnce}
           transition={{ duration: 0.6, delay: 0.05 }}
@@ -33,7 +31,6 @@ export default function About() {
             <motion.p
               key={paragraph}
               className="body-lg"
-              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewOnce}
               style={{ color: 'var(--text-secondary)' }}
@@ -44,7 +41,6 @@ export default function About() {
         </div>
         <motion.p
           className="mono"
-          initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={viewOnce}
           style={{ marginTop: 32, color: 'var(--text-primary)', letterSpacing: '0.04em' }}
