@@ -1,93 +1,151 @@
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import { CONTENT } from '../content.js';
 import SmartLink from './SmartLink.jsx';
+
+function currentPath() {
+  if (typeof window === 'undefined') return '/';
+  return window.location.pathname;
+}
 
 function sectionId(href) {
   const hash = href.includes('#') ? href.split('#')[1] : '';
   return hash || null;
 }
 
+function isActiveLink(link, pathname, activeId) {
+  const id = sectionId(link.href);
+  if (link.href.startsWith('/services') && pathname.startsWith('/services')) return true;
+  if (id && pathname === '/' && activeId === id) return true;
+  if (!id && pathname === link.href) return true;
+  return false;
+}
+
 export default function Navbar() {
-  const location = useLocation();
+  const headerRef = useRef(null);
+  const navRef = useRef(null);
+  const underlineRef = useRef(null);
+  const progressRef = useRef(null);
+  const [pathname, setPathname] = useState('/');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState(null);
-  const [progress, setProgress] = useState(0); // 0..1
 
-  // Scroll + progress
   useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const y = window.scrollY;
-        setScrolled((prev) => {
-          const next = y > 8;
-          return prev === next ? prev : next;
-        });
-        const doc = document.documentElement;
-        const max = Math.max(doc.scrollHeight - doc.clientHeight, 1);
-        const next = Math.round((Math.min(1, Math.max(0, y / max))) * 200) / 200;
-        setProgress((prev) => (prev === next ? prev : next));
-      });
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
+    setPathname(currentPath());
   }, []);
 
   useEffect(() => {
-    if (location.pathname !== '/') setActiveId(null);
-  }, [location.pathname]);
+    let ticking = false;
 
-  // Scroll-spy: highlight whichever section currently owns the center of the viewport.
-  useEffect(() => {
-    const targets = CONTENT.nav.links
-      .map((l) => sectionId(l.href))
-      .filter(Boolean)
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    if (!targets.length) return;
+    function navSections() {
+      return CONTENT.nav.links
+        .map((link) => {
+          const id = sectionId(link.href);
+          const el = id ? document.getElementById(id) : null;
+          return el ? { id, el } : null;
+        })
+        .filter(Boolean);
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const viewportBandCenter = window.innerHeight * 0.42;
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => {
-            const ac = (a.boundingClientRect.top + a.boundingClientRect.bottom) / 2;
-            const bc = (b.boundingClientRect.top + b.boundingClientRect.bottom) / 2;
-            const ad = Math.abs(ac - viewportBandCenter);
-            const bd = Math.abs(bc - viewportBandCenter);
-            if (ad !== bd) return ad - bd;
-            return b.intersectionRatio - a.intersectionRatio;
-          });
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      {
-        // Trigger band: middle strip of viewport to reduce edge flicker.
-        rootMargin: '-28% 0px -42% 0px',
-        threshold: [0.2, 0.45, 0.7, 1],
-      },
-    );
+    function placeUnderline(slide) {
+      const nav = navRef.current;
+      const bar = underlineRef.current;
+      if (!nav || !bar) return;
+      const items = [...nav.querySelectorAll('[data-nav-id]')];
+      if (slide < 0 || items.length === 0) {
+        bar.style.opacity = '0';
+        return;
+      }
+      const i0 = Math.min(Math.floor(slide), items.length - 1);
+      const i1 = Math.min(i0 + 1, items.length - 1);
+      const t = slide - Math.floor(slide);
+      const navBox = nav.getBoundingClientRect();
+      const a = items[i0].getBoundingClientRect();
+      const b = items[i1].getBoundingClientRect();
+      const left = a.left - navBox.left + (b.left - a.left) * t;
+      const width = a.width + (b.width - a.width) * t;
+      bar.style.opacity = '1';
+      bar.style.width = `${width}px`;
+      bar.style.transform = `translateX(${left}px)`;
+    }
 
-    targets.forEach((t) => observer.observe(t));
-    return () => observer.disconnect();
-  }, [location.pathname]);
+    function update() {
+      ticking = false;
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        const next = y > 8;
+        return prev === next ? prev : next;
+      });
+
+      const viewH = window.innerHeight;
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      const max = Math.max(docH - viewH, 1);
+      const progress = Math.min(1, Math.max(0, y / max));
+      if (progressRef.current) {
+        progressRef.current.style.width = `${progress * 100}%`;
+        progressRef.current.style.opacity = progress > 0.004 ? '1' : '0';
+      }
+
+      const path = window.location.pathname;
+      const headerH = headerRef.current?.offsetHeight || 64;
+      const probe = y + headerH + 16;
+      const list = navSections();
+      let nextId = null;
+      let slide = -1;
+
+      if (path.startsWith('/services')) {
+        const services = CONTENT.nav.links.find((link) => link.label === 'Services');
+        nextId = sectionId(services?.href || '') || 'services';
+        const idx = CONTENT.nav.links.findIndex((link) => link.label === 'Services');
+        slide = idx >= 0 ? idx : -1;
+      } else if (path === '/' && list.length) {
+        const tops = list.map((item) => item.el.getBoundingClientRect().top + window.scrollY);
+        let i = -1;
+        for (let k = 0; k < tops.length; k += 1) {
+          if (probe >= tops[k] - 4) i = k;
+        }
+        if (i >= 0) {
+          nextId = list[i].id;
+          if (i < list.length - 1) {
+            const span = Math.max(tops[i + 1] - tops[i], 1);
+            const t = Math.min(1, Math.max(0, (probe - tops[i]) / span));
+            const eased = t < 0.18 ? 0 : t > 0.88 ? 1 : (t - 0.18) / 0.7;
+            slide = i + eased;
+          } else {
+            slide = i;
+          }
+        }
+      }
+
+      setActiveId((prev) => (prev === nextId ? prev : nextId));
+      placeUnderline(slide);
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('hashchange', update);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('hashchange', update);
+    };
+  }, [pathname]);
 
   return (
     <header
+      ref={headerRef}
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 20,
+        overflow: 'visible',
         background: scrolled ? 'rgba(14, 14, 16, 0.82)' : 'rgba(14, 14, 16, 0)',
         backdropFilter: scrolled ? 'blur(14px) saturate(140%)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(14px) saturate(140%)' : 'none',
@@ -129,51 +187,59 @@ export default function Navbar() {
         </SmartLink>
 
         <nav
+          ref={navRef}
           aria-label="Primary"
+          className="nav-desktop"
           style={{
+            position: 'relative',
             display: 'flex',
             alignItems: 'center',
             gap: 28,
           }}
-          className="nav-desktop"
         >
-          {CONTENT.nav.links.map((l) => {
-            const id = sectionId(l.href);
-            const onService = l.label === 'Services' && location.pathname.startsWith('/services');
-            const isActive = onService || (id ? activeId === id : location.pathname === '/' && !activeId);
+          {CONTENT.nav.links.map((link) => {
+            const id = sectionId(link.href);
+            const active = isActiveLink(link, pathname, activeId);
             return (
               <SmartLink
-                key={l.href}
-                href={l.href}
-                aria-current={isActive ? 'true' : undefined}
+                key={link.href}
+                href={link.href}
+                data-nav-id={id || link.href}
+                aria-current={active ? 'true' : undefined}
+                onClick={() => {
+                  if (id) setActiveId(id);
+                }}
                 style={{
                   position: 'relative',
                   fontSize: 14,
                   fontWeight: 510,
-                  color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                   transition: 'color 140ms ease',
-                  paddingBottom: 2,
+                  paddingBottom: 6,
                 }}
               >
-                {l.label}
-                <span
-                  aria-hidden
-                  style={{
-                    position: 'absolute',
-                    left: 0,
-                    right: 0,
-                    bottom: -4,
-                    height: 2,
-                    borderRadius: 2,
-                    background: 'var(--accent)',
-                    transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
-                    transformOrigin: 'left center',
-                    transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-                  }}
-                />
+                {link.label}
               </SmartLink>
             );
           })}
+          <span
+            ref={underlineRef}
+            className="nav-underline"
+            aria-hidden
+            style={{
+              position: 'absolute',
+              left: 0,
+              bottom: 0,
+              height: 2,
+              width: 0,
+              borderRadius: 2,
+              background: 'var(--accent)',
+              opacity: 0,
+              pointerEvents: 'none',
+              transform: 'translateX(0)',
+              transition: 'opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          />
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -188,6 +254,7 @@ export default function Navbar() {
             type="button"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
             onClick={() => setMenuOpen((v) => !v)}
             className="nav-mobile-toggle"
             style={{
@@ -218,25 +285,26 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Scroll-progress bar — bottom 1px of the header */}
       <div
+        ref={progressRef}
+        className="nav-progress"
         aria-hidden
         style={{
           position: 'absolute',
           left: 0,
           bottom: 0,
-          height: 1,
-          width: `${progress * 100}%`,
+          height: 2,
+          width: '0%',
           background:
-            'linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent)',
-          opacity: progress > 0.005 ? 0.9 : 0,
-          transition: 'opacity 160ms ease',
+            'linear-gradient(90deg, transparent, var(--accent) 18%, var(--accent) 82%, transparent)',
+          opacity: 0,
           pointerEvents: 'none',
         }}
       />
 
       {menuOpen && (
         <div
+          id="mobile-nav"
           className="nav-mobile-panel"
           style={{
             borderTop: '1px solid var(--border-subtle)',
@@ -250,22 +318,21 @@ export default function Navbar() {
               display: 'flex',
               flexDirection: 'column',
               gap: 4,
-              padding: '12px 0 16px',
+              paddingTop: 12,
+              paddingBottom: 16,
             }}
           >
-            {CONTENT.nav.links.map((l) => {
-              const id = sectionId(l.href);
-              const onService = l.label === 'Services' && location.pathname.startsWith('/services');
-              const isActive = onService || (id ? activeId === id : location.pathname === '/' && !activeId);
+            {CONTENT.nav.links.map((link) => {
+              const active = isActiveLink(link, pathname, activeId);
               return (
                 <SmartLink
-                  key={l.href}
-                  href={l.href}
+                  key={link.href}
+                  href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  aria-current={isActive ? 'true' : undefined}
+                  aria-current={active ? 'true' : undefined}
                   style={{
                     padding: '10px 0',
-                    color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                     fontWeight: 510,
                     borderBottom: '1px solid var(--border-subtle)',
                     display: 'flex',
@@ -273,7 +340,7 @@ export default function Navbar() {
                     gap: 10,
                   }}
                 >
-                  {isActive && (
+                  {active && (
                     <span
                       aria-hidden
                       style={{
@@ -284,7 +351,7 @@ export default function Navbar() {
                       }}
                     />
                   )}
-                  {l.label}
+                  {link.label}
                 </SmartLink>
               );
             })}

@@ -1,69 +1,51 @@
-import { motion } from 'framer-motion';
 import { CONTENT } from '../content.js';
-import ParticleField from './ParticleField.jsx';
+import HeroScene from './HeroScene.jsx';
 import SmartLink from './SmartLink.jsx';
 
 export default function Hero() {
-  const { eyebrow, headline, subheadline, primaryCta, secondaryCta, badge, note } = CONTENT.hero;
+  const { eyebrow, headline, headlineAccent, subheadline, primaryCta, secondaryCta, trust } =
+    CONTENT.hero;
 
   return (
     <section
       id="top"
-      className="section"
+      className="section hero"
       style={{
-        paddingTop: 'clamp(96px, 14vw, 176px)',
+        paddingTop: 'clamp(56px, 9vw, 120px)',
+        paddingBottom: 48,
         position: 'relative',
-        overflow: 'hidden',
-        isolation: 'isolate',
       }}
     >
       <div className="container" style={{ textAlign: 'center', maxWidth: 1000, position: 'relative', zIndex: 1 }}>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="eyebrow"
-          style={{ marginBottom: 20 }}
-        >
-          {eyebrow}
-        </motion.div>
+        <div className="hero-kicker">
+          <b aria-hidden />
+          <span className="mono">{eyebrow}</span>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="display-xl"
-          style={{ whiteSpace: 'pre-line' }}
-        >
-          {headline}
-        </motion.h1>
+        <h1 className="display-xl" style={{ marginTop: 22 }}>
+          {headline} {headlineAccent ? <em>{headlineAccent}</em> : null}
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        <p
           className="body-lg"
           style={{
-            marginTop: 24,
-            maxWidth: '60ch',
-            color: 'var(--text-tertiary)',
+            marginTop: 18,
+            maxWidth: '62ch',
+            color: 'var(--text-secondary)',
             marginLeft: 'auto',
             marginRight: 'auto',
             textWrap: 'balance',
           }}
         >
           {subheadline}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        <div
           style={{
             display: 'flex',
             gap: 12,
             flexWrap: 'wrap',
-            marginTop: 40,
+            marginTop: 32,
             justifyContent: 'center',
           }}
         >
@@ -73,50 +55,21 @@ export default function Hero() {
           <SmartLink href={secondaryCta.href} className="btn btn-ghost">
             {secondaryCta.label}
           </SmartLink>
-        </motion.div>
+        </div>
 
-        {(badge || note) && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            style={{
-              marginTop: 64,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              justifyContent: 'center',
-              color: 'var(--text-quaternary)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: 12,
-            }}
-          >
-            {badge && <span className="pill pill-dot">{badge}</span>}
-            {note && <span>{note}</span>}
-          </motion.div>
+        <HeroScene />
+
+        {trust?.length > 0 && (
+          <ul className="hero-trust">
+            {trust.map((item) => (
+              <li key={item.title}>
+                <b>{item.title}</b>
+                {item.body}
+              </li>
+            ))}
+          </ul>
         )}
       </div>
-
-      <ParticleField />
-
-      {/* subtle architectural grid — single layer, very low opacity */}
-      <div
-        aria-hidden
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: -1,
-          pointerEvents: 'none',
-          opacity: 0.35,
-          maskImage:
-            'radial-gradient(ellipse 60% 60% at 50% 30%, black 0%, transparent 75%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 60% 60% at 50% 30%, black 0%, transparent 75%)',
-          backgroundImage:
-            'linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-      />
     </section>
   );
 }
