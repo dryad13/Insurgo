@@ -4,6 +4,9 @@
   "version": "3.0.0",
   "type": "module",
   "description": "Insurgo website — Astro + React islands, US-first, hosted on Render.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4327",
     "dev:api": "node api/server.js",
