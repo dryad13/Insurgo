@@ -240,10 +240,11 @@ export default function HeroScene() {
             {scene.nodes.map((node, i) => {
               const on = step < 0 ? false : i <= step;
               const current = i === step;
+              const hold = step < 0 && i === 0;
               return (
                 <article
                   key={node.key}
-                  className={`hero-node${on ? ' is-on' : ''}${current ? ' is-cur' : ''}${node.warn ? ' is-warn' : ''}`}
+                  className={`hero-node${on ? ' is-on' : ''}${current ? ' is-cur' : ''}${hold ? ' is-hold' : ''}${node.warn ? ' is-warn' : ''}`}
                 >
                   <p className="hero-node-k mono">{node.key}</p>
                   <p className="hero-node-m">{node.metric}</p>
@@ -256,6 +257,12 @@ export default function HeroScene() {
                 </article>
               );
             })}
+          </div>
+
+          <div className="hero-steps" aria-hidden>
+            {scene.nodes.map((node, i) => (
+              <i key={node.key} className={i === Math.max(step, 0) ? 'is-on' : ''} />
+            ))}
           </div>
 
           <div className="hero-scene-ctrl">

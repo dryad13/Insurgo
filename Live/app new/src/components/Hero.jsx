@@ -40,15 +40,7 @@ export default function Hero() {
           {subheadline}
         </p>
 
-        <div
-          style={{
-            display: 'flex',
-            gap: 12,
-            flexWrap: 'wrap',
-            marginTop: 32,
-            justifyContent: 'center',
-          }}
-        >
+        <div className="hero-actions">
           <SmartLink href={primaryCta.href} className="btn btn-primary btn-arrow">
             {primaryCta.label}
           </SmartLink>

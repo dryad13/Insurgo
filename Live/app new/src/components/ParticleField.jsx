@@ -86,10 +86,10 @@ export default function ParticleField() {
       };
     }
 
-    function startCanvas() {
+    function startCanvas(still = false) {
       const ctx = canvas.getContext('2d');
       if (!ctx) return () => {};
-      const gap = lowEnd ? 40 : 30;
+      const gap = still ? 44 : lowEnd ? 40 : 30;
       const dpr = Math.min(window.devicePixelRatio || 1, lowEnd ? 1 : 1.5);
       let width = 0;
       let height = 0;
@@ -159,28 +159,31 @@ export default function ParticleField() {
       }
 
       size();
-      if (!document.hidden) play();
-      else draw();
+      draw();
+      if (!still && !reduced && !document.hidden) play();
 
-      const unbind = bindPointer((x, y) => {
-        mx = x;
-        my = y;
-      });
+      const unbind = still
+        ? () => {}
+        : bindPointer((x, y) => {
+            mx = x;
+            my = y;
+          });
       const onResize = () => {
         size();
-        if (reduced) draw();
+        draw();
       };
       const onVis = () => {
+        if (still) return;
         if (document.hidden) halt();
         else play();
       };
       window.addEventListener('resize', onResize, { passive: true });
-      document.addEventListener('visibilitychange', onVis);
+      if (!still) document.addEventListener('visibilitychange', onVis);
       return () => {
         halt();
         unbind();
         window.removeEventListener('resize', onResize);
-        document.removeEventListener('visibilitychange', onVis);
+        if (!still) document.removeEventListener('visibilitychange', onVis);
       };
     }
 
@@ -318,6 +321,12 @@ export default function ParticleField() {
     }
 
     function boot() {
+      const phone =
+        coarse || window.matchMedia('(max-width: 768px)').matches;
+      if (phone || reduced) {
+        stop = startCanvas(true);
+        return;
+      }
       if (canWebgl()) {
         try {
           stop = startShader();
