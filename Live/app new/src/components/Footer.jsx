@@ -6,6 +6,7 @@ export default function Footer() {
 
   return (
     <footer
+      className="site-footer"
       style={{
         borderTop: '1px solid var(--border-subtle)',
         paddingTop: 48,

@@ -141,11 +141,13 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
+      className="site-header"
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 20,
         overflow: 'visible',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
         background: scrolled ? 'rgba(14, 14, 16, 0.82)' : 'rgba(14, 14, 16, 0)',
         backdropFilter: scrolled ? 'blur(14px) saturate(140%)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(14px) saturate(140%)' : 'none',
@@ -154,7 +156,7 @@ export default function Navbar() {
       }}
     >
       <div
-        className="container"
+        className="container header-bar"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -177,6 +179,7 @@ export default function Navbar() {
           <img
             src="/logo.svg"
             alt="Insurgo"
+            className="brand-mark"
             style={{
               height: 44,
               width: 'auto',
@@ -245,7 +248,7 @@ export default function Navbar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <SmartLink
             href={CONTENT.nav.cta.href}
-            className="btn btn-primary"
+            className="btn btn-primary nav-cta"
             style={{ padding: '8px 14px' }}
           >
             {CONTENT.nav.cta.label}
