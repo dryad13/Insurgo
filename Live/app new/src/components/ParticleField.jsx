@@ -12,8 +12,7 @@ void main(){
   float near=exp(-r*r/(2.*130.*130.));
   float rip=sin(r*.045-uT*2.6)*exp(-r*.008);
   vec2 q=p+dir*(near*10.+rip*4.);
-  float g=mix(uG,uG*.48,clamp(near*1.4,0.,1.));
-  vec2 c=floor(q/g)+.5;float dist=length(q-c*g);
+  vec2 c=floor(q/uG)+.5;float dist=length(q-c*uG);
   float drift=n(c*.12+vec2(uT*.08,uT*.05));
   float rad=1.1+drift+near*2.+max(rip,0.)*near*1.2;
   float dt=1.-smoothstep(rad-1.,rad,dist);
@@ -90,7 +89,7 @@ export default function ParticleField() {
     function startCanvas(still = false) {
       const ctx = canvas.getContext('2d');
       if (!ctx) return () => {};
-      const gap = still ? 36 : lowEnd ? 32 : 22;
+      const gap = still ? 44 : lowEnd ? 40 : 30;
       const dpr = Math.min(window.devicePixelRatio || 1, lowEnd ? 1 : 1.5);
       let width = 0;
       let height = 0;
@@ -226,7 +225,7 @@ export default function ParticleField() {
       });
 
       const dpr = Math.min(window.devicePixelRatio || 1, lowEnd ? 1 : 1.5);
-      const gap = lowEnd ? 28 : 20;
+      const gap = lowEnd ? 36 : 28;
       let width = 1;
       let height = 1;
       let tm = { x: -9999, y: -9999 };
