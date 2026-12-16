@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTENT, orgJsonLd } from '../content.js';
+import About from '../components/About.jsx';
+---
+
+<Base
+  title={CONTENT.about.pageTitle}
+  description={CONTENT.about.pageDescription}
+  path="/about"
+  jsonLd={orgJsonLd()}
+>
+  <main style="padding-top: clamp(40px, 6vw, 72px)">
+    <About />
+    <section class="section" style="padding-top: 0">
+      <div class="container" style="max-width: 800px">
+        <a href="/#intake" class="btn btn-primary btn-arrow">{CONTENT.cta.primary.label}</a>
+      </div>
+    </section>
+  </main>
+</Base>

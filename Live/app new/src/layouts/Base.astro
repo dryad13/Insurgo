@@ -52,7 +52,7 @@ const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Insurgo Systems. Your embedded tech team." />
+    <meta property="og:image:alt" content="Insurgo Systems. Your own tech team, without hiring one." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -73,5 +73,16 @@ const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     </div>
     <Footer />
     <StickyCta client:load />
+    <script is:inline>
+      // Links like /#intake?note=… carry prefill data after the id. The browser cannot
+      // scroll to "intake?note=…", so scroll to the id part; the form then reads the rest.
+      (function () {
+        var hash = window.location.hash || '';
+        var q = hash.indexOf('?');
+        if (q < 2) return;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1, q)));
+        if (el) window.addEventListener('load', function () { el.scrollIntoView({ block: 'start' }); });
+      })();
+    </script>
   </body>
 </html>
