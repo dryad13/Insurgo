@@ -360,14 +360,14 @@ p {
 
 /* ───── Cards ───── */
 .card {
-  background: var(--bg-panel);
+  background: rgba(14, 14, 16, 0.7);
   border: 1px solid var(--border-standard);
   border-radius: var(--r-card);
   padding: 24px;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 .card:hover {
-  background: var(--bg-surface);
+  background: rgba(18, 18, 21, 0.82);
 }
 .card-accent {
   border-color: var(--border-accent);
@@ -666,7 +666,7 @@ textarea.input {
   padding: 18px 18px 20px;
   border: 1px solid var(--border-standard);
   border-radius: 20px;
-  background: linear-gradient(180deg, #141418, var(--bg-canvas));
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.78), rgba(14, 14, 16, 0.78));
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
   transform-style: preserve-3d;
   transition: transform 0.25s ease-out;
@@ -704,7 +704,7 @@ textarea.input {
 }
 .hero-trust li {
   border: 1px solid var(--border-standard);
-  background: var(--bg-panel);
+  background: rgba(14, 14, 16, 0.7);
   border-radius: 14px;
   padding: 16px 18px;
   font-size: 14px;
