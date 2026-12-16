@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { CONTENT } from '../content.js';
 
 export default function TimeCalculator() {
-  const { eyebrow, title, intro, hoursLabel, rateLabel, result, disclaimer } = CONTENT.calculator;
+  const { eyebrow, title, intro, hoursLabel, rateLabel, result, disclaimer, handoff } =
+    CONTENT.calculator;
   const [hours, setHours] = useState('6');
   const [rate, setRate] = useState('40');
 
@@ -58,6 +59,17 @@ export default function TimeCalculator() {
             </p>
           ) : (
             <p className="body">Enter your own numbers.</p>
+          )}
+          {math && handoff && (
+            <a
+              className="btn btn-ghost"
+              style={{ justifySelf: 'start' }}
+              href={`/#intake?note=${encodeURIComponent(
+                `My estimate: about ${hours} hours a week on manual work, ${math.yearHours.toLocaleString('en-US')} hours a year, worth about $${math.usd.toLocaleString('en-US', { maximumFractionDigits: 0 })}.`,
+              )}`}
+            >
+              {handoff}
+            </a>
           )}
           <p className="small" style={{ color: 'var(--text-quaternary)' }}>
             {disclaimer}
