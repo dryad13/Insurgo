@@ -3,7 +3,10 @@ import { join } from 'node:path';
 import { json, clientIp, logAbuse, isCrossSiteWrite } from './security.js';
 import { consumeIntakeBudget, INTAKE_LIMITS } from './rateLimit.js';
 
+// 'no-tech' and 'startup' match the current form. The older ids stay valid for links already sent.
 const BUSINESS_TYPES = new Set([
+  'no-tech',
+  'startup',
   'cafe',
   'retail',
   'repair',
@@ -157,6 +160,6 @@ export async function handleIntake(request) {
 
   return json({
     ok: true,
-    message: 'Thanks. We will reply with a time for a free systems audit.',
+    message: 'Thanks. We’ll reply with a time for your free call.',
   });
 }

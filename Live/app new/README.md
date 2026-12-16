@@ -2,7 +2,7 @@
 
 Astro static site with React islands. US-first copy. Hosted on **Render** (not Netlify). Chat and intake run as a separate Render **web service**.
 
-Insurgo is an embedded tech team — never an agency. Do not invent clients, metrics, or testimonials.
+Insurgo is your own tech team, without hiring one — never an agency. Do not invent clients, metrics, testimonials, or prices.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ cp .env.example .env          # optional
 npm run dev                   # http://127.0.0.1:4327
 ```
 
-The site builds real HTML for `/`, `/services/{build,design,grow,operate}`, `/demo`, `/privacy`, `/terms`. Chat falls back to a sample reply if `/api/chat` is down or the caller is not a signed-in viewer. Paid model calls never run for anonymous visitors.
+The site builds real HTML for `/`, `/packages`, `/about`, `/for/{no-tech-team,startups}`, `/services/{build,design,grow,operate}`, `/demo`, `/privacy`, `/terms`. Chat falls back to a sample reply if `/api/chat` is down or the caller is not a signed-in viewer. Paid model calls never run for anonymous visitors.
 
 ## Live API (chat + intake)
 

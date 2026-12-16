@@ -83,7 +83,7 @@ export async function handleChat(request) {
     return json(
       {
         error:
-          'You have reached the chat limit for now. Try again later, or book a free audit instead.',
+          'You have reached the chat limit for now. Try again later, or book a free call instead.',
       },
       429,
       { 'Retry-After': String(budget.retryAfterSec) },
