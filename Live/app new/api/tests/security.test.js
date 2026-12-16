@@ -84,6 +84,20 @@ test('intake schema requires name, type, pain, preference', () => {
   assert.equal(ok.record.businessType, 'cafe');
 });
 
+test('intake accepts the current form options', () => {
+  for (const businessType of ['no-tech', 'startup', 'other']) {
+    const res = validateIntake({
+      name: 'Alex Rivera',
+      businessType,
+      pain: 'We copy every order into a spreadsheet by hand.',
+      contactPref: 'email',
+      email: 'alex@example.com',
+    });
+    assert.ok(res.record, businessType);
+    assert.equal(res.record.businessType, businessType);
+  }
+});
+
 test('bridge secret default deny when unset', () => {
   const prev = process.env.WA_BRIDGE_SECRET;
   delete process.env.WA_BRIDGE_SECRET;

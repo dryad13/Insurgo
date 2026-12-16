@@ -56,7 +56,7 @@ export default function Divisions() {
                 {card.summary}
               </p>
               <SmartLink href={card.href} className="btn btn-ghost" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
-                View {card.name}
+                See details
               </SmartLink>
             </motion.article>
           ))}

@@ -41,7 +41,7 @@ export default function BeforeAfter() {
           />
         </label>
         <p className="small" style={{ color: 'var(--text-quaternary)', textAlign: 'center' }}>
-          Slider is emphasis only — both lists stay readable. Sample comparison, not a client result.
+          Made-up example, not a client result.
         </p>
       </div>
     </section>

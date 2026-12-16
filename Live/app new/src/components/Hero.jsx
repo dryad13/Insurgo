@@ -3,7 +3,7 @@ import HeroScene from './HeroScene.jsx';
 import SmartLink from './SmartLink.jsx';
 
 export default function Hero() {
-  const { eyebrow, headline, headlineAccent, subheadline, primaryCta, secondaryCta, trust } =
+  const { eyebrow, headline, headlineAccent, subheadline, proofLine, primaryCta, secondaryCta, trust } =
     CONTENT.hero;
 
   return (
@@ -39,6 +39,8 @@ export default function Hero() {
         >
           {subheadline}
         </p>
+
+        {proofLine ? <p className="hero-proof">{proofLine}</p> : null}
 
         <div className="hero-actions">
           <SmartLink href={primaryCta.href} className="btn btn-primary btn-arrow">
