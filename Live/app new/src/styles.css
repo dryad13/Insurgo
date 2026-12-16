@@ -1260,3 +1260,101 @@ label .small {
     white-space: normal;
   }
 }
+
+/* ───── Plain-words restructure: paths, packages, week by week ───── */
+.paths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.path-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.path-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.package-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.package-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.package-includes li::before {
+  content: '✓ ';
+  color: var(--accent-active);
+}
+.package-facts {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+.package-facts dt {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-quaternary);
+}
+.package-facts dd {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.package-cta {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.weeks-track {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  .weeks-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .weeks-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+.weeks-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-proof {
+  margin: 14px auto 0;
+  max-width: 62ch;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.signs-list li::before {
+  content: '→ ';
+  color: var(--accent-active);
+}

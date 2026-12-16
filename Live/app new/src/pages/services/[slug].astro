@@ -28,7 +28,7 @@ const jsonLd = [orgJsonLd(), faqJsonLd(service.faqs)];
           {service.problem}
         </p>
         <a href="/#intake" class="btn btn-primary btn-arrow" style="margin-top: 28px">
-          Book a free audit
+          {CONTENT.cta.primary.label}
         </a>
       </div>
     </section>
@@ -41,14 +41,14 @@ const jsonLd = [orgJsonLd(), faqJsonLd(service.faqs)];
         </article>
 
         <article>
-          <h2 class="h3">What you receive</h2>
+          <h2 class="h3">What you get</h2>
           <ul class="plain-list" style="margin-top: 12px">
             {service.receives.map((item) => <li>{item}</li>)}
           </ul>
         </article>
 
         <article>
-          <h2 class="h3">Process</h2>
+          <h2 class="h3">How it works</h2>
           <ol class="plain-list numbered" style="margin-top: 12px">
             {service.process.map((step) => (
               <li>
@@ -65,8 +65,9 @@ const jsonLd = [orgJsonLd(), faqJsonLd(service.faqs)];
         </article>
 
         <article class="card">
-          <h2 class="h3">Starting price</h2>
-          <p class="body" style="margin-top: 12px; color: var(--text-tertiary)">{CONTENT.cta.pricing}</p>
+          <h2 class="h3">Price</h2>
+          <p class="body" style="margin-top: 12px; color: var(--text-tertiary)">{service.price}</p>
+          <a href="/packages" class="btn btn-ghost" style="margin-top: 16px">See packages</a>
         </article>
 
         {service.promise && <BuilderMindset />}
@@ -82,7 +83,7 @@ const jsonLd = [orgJsonLd(), faqJsonLd(service.faqs)];
         </article>
 
         <article>
-          <h2 class="h3">Other divisions</h2>
+          <h2 class="h3">Other things we build</h2>
           <div class="card-grid" style="margin-top: 16px">
             {related.map((item) => (
               <a href={`/services/${item.slug}`} class="card" style="text-decoration: none">
