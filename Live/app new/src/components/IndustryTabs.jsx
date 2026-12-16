@@ -9,13 +9,13 @@ export default function IndustryTabs() {
     <section className="section" id="industries">
       <div className="container" style={{ maxWidth: 880 }}>
         <div className="section-heading">
-          <p className="eyebrow">Industries we sketch for</p>
-          <h2 className="display">Cafe, retail, repair, clinic.</h2>
+          <p className="eyebrow">Examples</p>
+          <h2 className="display">What this looks like in a business.</h2>
           <p className="body-lg" style={{ color: 'var(--text-tertiary)' }}>
-            Sample flows, not case studies. The method is the same; the first slice is not.
+            Made-up examples, not client results. The steps are the same; what we fix first is not.
           </p>
         </div>
-        <div className="industry-toggle" role="tablist" aria-label="Industry">
+        <div className="industry-toggle" role="tablist" aria-label="Example business">
           {INDUSTRIES.map((item) => (
             <button
               key={item.id}

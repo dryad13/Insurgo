@@ -94,9 +94,9 @@ export default function Navbar() {
       let slide = -1;
 
       if (path.startsWith('/services')) {
-        const services = CONTENT.nav.links.find((link) => link.label === 'Services');
+        const services = CONTENT.nav.links.find((link) => link.href === '/#services');
         nextId = sectionId(services?.href || '') || 'services';
-        const idx = CONTENT.nav.links.findIndex((link) => link.label === 'Services');
+        const idx = CONTENT.nav.links.findIndex((link) => link.href === '/#services');
         slide = idx >= 0 ? idx : -1;
       } else if (path === '/' && list.length) {
         const tops = list.map((item) => item.el.getBoundingClientRect().top + window.scrollY);

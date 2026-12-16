@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CONTENT, SITE, bookingHref } from '../content.js';
 
 const EMPTY = {
   name: '',
-  businessType: 'retail',
+  businessType: 'no-tech',
   pain: '',
   contactPref: 'email',
   email: '',
@@ -19,6 +19,22 @@ export default function IntakeForm({ transcript = '' }) {
   const [status, setStatus] = useState('idle');
   const booking = bookingHref();
 
+  /* Prefill from links like /#intake?transcript=… (chat) or /#intake?note=… (cost estimate). */
+  useEffect(() => {
+    const hash = window.location.hash || '';
+    const q = hash.indexOf('?');
+    if (q < 0) return;
+    const params = new URLSearchParams(hash.slice(q + 1));
+    const fromChat = params.get('transcript') || '';
+    const note = params.get('note') || '';
+    if (!fromChat && !note) return;
+    setValues((current) => ({
+      ...current,
+      transcript: current.transcript || fromChat,
+      pain: current.pain || note,
+    }));
+  }, []);
+
   const mailto = useMemo(() => {
     const body = [
       `Name: ${values.name}`,
@@ -32,7 +48,7 @@ export default function IntakeForm({ transcript = '' }) {
     ]
       .filter(Boolean)
       .join('\n');
-    return `mailto:${SITE.email}?subject=${encodeURIComponent('Free systems audit')}&body=${encodeURIComponent(body)}`;
+    return `mailto:${SITE.email}?subject=${encodeURIComponent('Free call request')}&body=${encodeURIComponent(body)}`;
   }, [values]);
 
   function update(field, value) {

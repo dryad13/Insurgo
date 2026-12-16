@@ -1,37 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 
+/* Made-up examples of a First Build, week by week. Not client results. */
 const CHIP = {
-  cafe: 'Cafe',
-  retail: 'Retail shop',
-  repair: 'Repair shop',
+  orders: 'Order chaos',
+  questions: 'Customer questions',
+  backlog: 'Startup backlog',
 };
 
 const SCENES = {
-  cafe: {
+  orders: {
     nodes: [
-      { key: 'POS', metric: '$11.50', detail: 'Oat latte ×2 · Ticket #1042' },
-      { key: 'Inventory', metric: 'Oat milk 9 → 7', detail: 'cartons on hand' },
-      { key: 'Reorder', metric: 'Low stock', detail: 'Oat milk · about 2 days left', warn: true },
-      { key: 'Customers', metric: 'Maria R.', detail: '5th visit · loyalty +1' },
-      { key: 'Dashboard', metric: '$1,284', detail: 'sales today', spark: [4, 9, 7, 13, 12, 18, 22] },
+      { key: 'Week 1', metric: 'We listen', detail: 'Orders arrive by WhatsApp, email, and phone' },
+      { key: 'Week 2', metric: 'First demo', detail: 'One shared list for every order' },
+      { key: 'Week 4', metric: 'Team tries it', detail: 'The old spreadsheet runs alongside' },
+      { key: 'Week 6', metric: 'Live', detail: 'Order confirmations send themselves' },
+      { key: 'After', metric: 'Next fix', detail: 'A daily summary for the owner' },
     ],
   },
-  retail: {
+  questions: {
     nodes: [
-      { key: 'POS', metric: '$47.97', detail: 'Work gloves ×3 · Sale #2210' },
-      { key: 'Inventory', metric: 'Gloves (M) 14 → 11', detail: 'units on hand' },
-      { key: 'Reorder', metric: 'Low stock', detail: 'Gloves (M) · 3 left', warn: true },
-      { key: 'Customers', metric: 'James T.', detail: 'Contractor account · 12th order' },
-      { key: 'Dashboard', metric: '$2,310', detail: 'sales today', spark: [6, 8, 12, 10, 16, 19, 24] },
+      { key: 'Week 1', metric: 'We listen', detail: 'The same 20 questions, every day' },
+      { key: 'Week 2', metric: 'First demo', detail: 'An AI assistant drafts the answers' },
+      { key: 'Week 4', metric: 'Team tries it', detail: 'Staff approve each reply first' },
+      { key: 'Week 6', metric: 'Live', detail: 'Routine questions answered on their own' },
+      { key: 'After', metric: 'Next fix', detail: 'Hard questions go straight to a person' },
     ],
   },
-  repair: {
+  backlog: {
     nodes: [
-      { key: 'Intake', metric: '$129.00', detail: 'Screen repair · Ticket #88' },
-      { key: 'Parts', metric: 'Screens 4 → 3', detail: 'parts on hand' },
-      { key: 'Reorder', metric: 'Low stock', detail: 'Phone screens · 3 left', warn: true },
-      { key: 'Customers', metric: 'D. Patel', detail: 'Ticket #88 · text sent: ready' },
-      { key: 'Dashboard', metric: '$1,046', detail: 'revenue today', spark: [3, 6, 8, 7, 12, 15, 17] },
+      { key: 'Week 1', metric: 'Joined Slack', detail: 'An admin tool stuck in the backlog' },
+      { key: 'Week 2', metric: 'First demo', detail: 'A working version to click through' },
+      { key: 'Week 4', metric: 'Team tries it', detail: 'Support uses it on real tickets' },
+      { key: 'Week 6', metric: 'Shipped', detail: 'Your developers stay on the product' },
+      { key: 'After', metric: 'Next item', detail: 'Picked from your list each week' },
     ],
   },
 };
@@ -57,7 +58,7 @@ function prefersReduced() {
 export default function HeroScene() {
   const stageRef = useRef(null);
   const sceneRef = useRef(null);
-  const [industry, setIndustry] = useState('cafe');
+  const [industry, setIndustry] = useState('orders');
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
   const [swapping, setSwapping] = useState(false);
@@ -196,8 +197,8 @@ export default function HeroScene() {
 
   return (
     <div className="hero-demo">
-      <div className="hero-tabs" role="group" aria-label="Choose a business type">
-        <span className="hero-tabs-lbl mono">See it for a:</span>
+      <div className="hero-tabs" role="group" aria-label="Choose an example">
+        <span className="hero-tabs-lbl mono">See an example:</span>
         {Object.keys(SCENES).map((id) => (
           <button
             key={id}
@@ -215,7 +216,7 @@ export default function HeroScene() {
         <div
           ref={sceneRef}
           className="hero-scene"
-          aria-label="Sample sale moving through a connected system"
+          aria-label="Example of a first build, week by week"
         >
           <div className="hero-scene-bar">
             <div className="hero-dots" aria-hidden>
@@ -223,14 +224,14 @@ export default function HeroScene() {
               <i />
               <i />
             </div>
-            <span className="mono">One sale, one connected system</span>
-            <span className="pill pill-dot">Sample data</span>
+            <span className="mono">Your first build, week by week</span>
+            <span className="pill pill-dot">Example</span>
           </div>
 
           <p className="sr-only" id="hero-scene-desc">
-            Animated example: a sale is rung up at the counter, stock levels update, a low-stock
-            item is flagged for reorder, the customer record updates, and the owner dashboard
-            reflects it in real time. All figures are sample data.
+            Animated example: in week 1 we listen to how the team works, in week 2 you see a
+            first demo, by week 4 the team tries it, by week 6 it is live, and after that we pick
+            the next fix. Made-up example, not a client result.
           </p>
 
           <div className={`hero-flow${swapping ? ' is-swap' : ''}`} aria-hidden="true">
@@ -240,11 +241,10 @@ export default function HeroScene() {
             {scene.nodes.map((node, i) => {
               const on = step < 0 ? false : i <= step;
               const current = i === step;
-              const hold = step < 0 && i === 0;
               return (
                 <article
                   key={node.key}
-                  className={`hero-node${on ? ' is-on' : ''}${current ? ' is-cur' : ''}${hold ? ' is-hold' : ''}${node.warn ? ' is-warn' : ''}`}
+                  className={`hero-node${on ? ' is-on' : ''}${current ? ' is-cur' : ''}${node.warn ? ' is-warn' : ''}`}
                 >
                   <p className="hero-node-k mono">{node.key}</p>
                   <p className="hero-node-m">{node.metric}</p>
@@ -257,12 +257,6 @@ export default function HeroScene() {
                 </article>
               );
             })}
-          </div>
-
-          <div className="hero-steps" aria-hidden>
-            {scene.nodes.map((node, i) => (
-              <i key={node.key} className={i === Math.max(step, 0) ? 'is-on' : ''} />
-            ))}
           </div>
 
           <div className="hero-scene-ctrl">
