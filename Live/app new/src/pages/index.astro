@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { CONTENT, faqJsonLd, orgJsonLd, SITE } from '../content.js';
 import Hero from '../components/Hero.jsx';
 import TrustStrip from '../components/TrustStrip.jsx';
+import Paths from '../components/Paths.jsx';
 import Divisions from '../components/Divisions.jsx';
 import Philosophy from '../components/Philosophy.jsx';
 import ToaStory from '../components/ToaStory.jsx';
@@ -10,6 +11,8 @@ import SystemCards from '../components/SystemCards.jsx';
 import IndustryTabs from '../components/IndustryTabs.jsx';
 import BeforeAfter from '../components/BeforeAfter.jsx';
 import TimeCalculator from '../components/TimeCalculator.jsx';
+import Packages from '../components/Packages.jsx';
+import WeekByWeek from '../components/WeekByWeek.jsx';
 import SelectedWork from '../components/SelectedWork.jsx';
 import Compare from '../components/Compare.jsx';
 import FAQ from '../components/FAQ.jsx';
@@ -25,6 +28,7 @@ const jsonLd = [orgJsonLd(), faqJsonLd(CONTENT.faq.items)];
   <main>
     <Hero client:visible />
     <TrustStrip />
+    <Paths />
     <Divisions />
     <Philosophy />
     <ToaStory />
@@ -32,6 +36,8 @@ const jsonLd = [orgJsonLd(), faqJsonLd(CONTENT.faq.items)];
     <IndustryTabs client:visible />
     <BeforeAfter client:visible />
     <TimeCalculator client:visible />
+    <Packages />
+    <WeekByWeek />
     <SelectedWork />
     <Compare />
     <FAQ client:load />
