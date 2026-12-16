@@ -360,14 +360,14 @@ p {
 
 /* ───── Cards ───── */
 .card {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-panel);
   border: 1px solid var(--border-standard);
   border-radius: var(--r-card);
   padding: 24px;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 .card:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-surface);
 }
 .card-accent {
   border-color: var(--border-accent);
@@ -666,7 +666,7 @@ textarea.input {
   padding: 18px 18px 20px;
   border: 1px solid var(--border-standard);
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(180deg, #141418, var(--bg-canvas));
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
   transform-style: preserve-3d;
   transition: transform 0.25s ease-out;
