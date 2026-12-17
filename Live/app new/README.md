@@ -13,6 +13,8 @@ cp .env.example .env          # optional
 npm run dev                   # http://127.0.0.1:4327
 ```
 
+Section and card entry motion uses `@astroanimate/core` (`FadeInText`, `ScaleIn`) via `src/components/Reveal.astro` and `RevealScale.astro`. The package peers Astro 4–6; this site is Astro 7, so `.npmrc` sets `legacy-peer-deps=true`. Hero stays unwrapped so the first screen does not wait on a scroll observer.
+
 The site builds real HTML for `/`, `/packages`, `/about`, `/for/{no-tech-team,startups}`, `/services/{build,design,grow,operate}`, `/demo`, `/privacy`, `/terms`. Chat falls back to a sample reply if `/api/chat` is down or the caller is not a signed-in viewer. Paid model calls never run for anonymous visitors.
 
 ## Live API (chat + intake)
