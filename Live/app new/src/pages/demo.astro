@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CONTENT, SITE } from '../content.js';
+import Reveal from '../components/Reveal.astro';
 import SampleDashboard from '../components/SampleDashboard.jsx';
 ---
 
@@ -11,12 +12,16 @@ import SampleDashboard from '../components/SampleDashboard.jsx';
 >
   <main class="section" style="padding-top: clamp(72px, 10vw, 120px)">
     <div class="container">
-      <p class="eyebrow">{CONTENT.demo.eyebrow}</p>
-      <h1 class="display" style="margin-top: 12px">{CONTENT.demo.title}</h1>
-      <p class="body-lg" style="margin-top: 16px; color: var(--text-tertiary); max-width: 62ch">
-        {CONTENT.demo.intro}
-      </p>
-      <SampleDashboard client:only="react" />
+      <Reveal>
+        <p class="eyebrow">{CONTENT.demo.eyebrow}</p>
+        <h1 class="display" style="margin-top: 12px">{CONTENT.demo.title}</h1>
+        <p class="body-lg" style="margin-top: 16px; color: var(--text-tertiary); max-width: 62ch">
+          {CONTENT.demo.intro}
+        </p>
+      </Reveal>
+      <Reveal>
+        <SampleDashboard client:only="react" />
+      </Reveal>
     </div>
   </main>
 </Base>

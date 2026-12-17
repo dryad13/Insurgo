@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CONTENT, faqJsonLd, orgJsonLd } from '../content.js';
+import Reveal from '../components/Reveal.astro';
 import Packages from '../components/Packages.jsx';
 import WeekByWeek from '../components/WeekByWeek.jsx';
 
@@ -10,32 +11,40 @@ const jsonLd = [orgJsonLd(), faqJsonLd(page.faqs)];
 
 <Base title={page.pageTitle} description={page.pageDescription} path="/packages" jsonLd={jsonLd}>
   <main>
-    <section class="section" style="padding-top: clamp(72px, 10vw, 120px); padding-bottom: 0">
-      <div class="container" style="max-width: 860px">
-        <p class="eyebrow" style="margin-bottom: 16px">{page.eyebrow}</p>
-        <h1 class="display">{page.pageHeading}</h1>
-        <p class="body-lg" style="margin-top: 20px; color: var(--text-tertiary); max-width: 62ch">
-          {page.pageIntro}
-        </p>
-      </div>
-    </section>
+    <Reveal>
+      <section class="section" style="padding-top: clamp(72px, 10vw, 120px); padding-bottom: 0">
+        <div class="container" style="max-width: 860px">
+          <p class="eyebrow" style="margin-bottom: 16px">{page.eyebrow}</p>
+          <h1 class="display">{page.pageHeading}</h1>
+          <p class="body-lg" style="margin-top: 20px; color: var(--text-tertiary); max-width: 62ch">
+            {page.pageIntro}
+          </p>
+        </div>
+      </section>
+    </Reveal>
 
-    <Packages detailed showHeading={false} showMore={false} />
-    <WeekByWeek />
+    <Reveal>
+      <Packages detailed showHeading={false} showMore={false} />
+    </Reveal>
+    <Reveal>
+      <WeekByWeek />
+    </Reveal>
 
-    <section class="section" style="padding-top: 0">
-      <div class="container" style="max-width: 860px">
-        <h2 class="h3">Questions about packages</h2>
-        {page.faqs.map((item) => (
-          <div style="border-top: 1px solid var(--border-subtle); padding: 16px 0">
-            <h3 class="h3" style="font-size: 17px">{item.q}</h3>
-            <p class="body" style="margin-top: 8px; color: var(--text-tertiary)">{item.a}</p>
-          </div>
-        ))}
-        <a href="/#intake" class="btn btn-primary btn-arrow" style="margin-top: 24px">
-          {CONTENT.cta.primary.label}
-        </a>
-      </div>
-    </section>
+    <Reveal>
+      <section class="section" style="padding-top: 0">
+        <div class="container" style="max-width: 860px">
+          <h2 class="h3">Questions about packages</h2>
+          {page.faqs.map((item) => (
+            <div style="border-top: 1px solid var(--border-subtle); padding: 16px 0">
+              <h3 class="h3" style="font-size: 17px">{item.q}</h3>
+              <p class="body" style="margin-top: 8px; color: var(--text-tertiary)">{item.a}</p>
+            </div>
+          ))}
+          <a href="/#intake" class="btn btn-primary btn-arrow" style="margin-top: 24px">
+            {CONTENT.cta.primary.label}
+          </a>
+        </div>
+      </section>
+    </Reveal>
   </main>
 </Base>

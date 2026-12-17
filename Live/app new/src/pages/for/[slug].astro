@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { CONTENT, PATHS, PATH_LIST, orgJsonLd } from '../../content.js';
+import Reveal from '../../components/Reveal.astro';
+import RevealScale from '../../components/RevealScale.astro';
 import ToaStory from '../../components/ToaStory.jsx';
 import IndustryTabs from '../../components/IndustryTabs.jsx';
 import TimeCalculator from '../../components/TimeCalculator.jsx';
@@ -18,44 +20,64 @@ const other = PATHS[PATH_LIST.find((item) => item !== slug)];
 
 <Base title={path.metaTitle} description={path.description} path={`/for/${path.slug}`} jsonLd={orgJsonLd()}>
   <main>
-    <section class="section" style="padding-top: clamp(72px, 10vw, 120px)">
-      <div class="container" style="max-width: 860px">
-        <p class="eyebrow" style="margin-bottom: 16px">{path.label}</p>
-        <h1 class="display">{path.title}</h1>
-        <p class="body-lg" style="margin-top: 20px; color: var(--text-tertiary); max-width: 62ch">
-          {path.intro}
-        </p>
-        <a href="/#intake" class="btn btn-primary btn-arrow" style="margin-top: 28px">
-          {CONTENT.cta.primary.label}
-        </a>
-      </div>
-    </section>
+    <Reveal>
+      <section class="section" style="padding-top: clamp(72px, 10vw, 120px)">
+        <div class="container" style="max-width: 860px">
+          <p class="eyebrow" style="margin-bottom: 16px">{path.label}</p>
+          <h1 class="display">{path.title}</h1>
+          <p class="body-lg" style="margin-top: 20px; color: var(--text-tertiary); max-width: 62ch">
+            {path.intro}
+          </p>
+          <a href="/#intake" class="btn btn-primary btn-arrow" style="margin-top: 28px">
+            {CONTENT.cta.primary.label}
+          </a>
+        </div>
+      </section>
+    </Reveal>
 
     <section class="section" style="padding-top: 0">
       <div class="container" style="max-width: 860px">
-        <article class="card">
-          <h2 class="h3">Sounds familiar?</h2>
-          <ul class="plain-list signs-list" style="margin-top: 12px">
-            {path.signs.map((sign) => <li>{sign}</li>)}
-          </ul>
-        </article>
+        <RevealScale>
+          <article class="card">
+            <h2 class="h3">Sounds familiar?</h2>
+            <ul class="plain-list signs-list" style="margin-top: 12px">
+              {path.signs.map((sign) => <li>{sign}</li>)}
+            </ul>
+          </article>
+        </RevealScale>
       </div>
     </section>
 
-    <ToaStory />
-    {path.showExamples && <IndustryTabs client:visible />}
-    {path.showCalculator && <TimeCalculator client:visible />}
-    <Packages ids={path.recommended} />
-    <ChatShowcase client:visible />
+    <Reveal>
+      <ToaStory />
+    </Reveal>
+    {path.showExamples && (
+      <Reveal>
+        <IndustryTabs client:visible />
+      </Reveal>
+    )}
+    {path.showCalculator && (
+      <Reveal>
+        <TimeCalculator client:visible />
+      </Reveal>
+    )}
+    <Reveal>
+      <Packages ids={path.recommended} />
+    </Reveal>
+    <Reveal>
+      <ChatShowcase client:visible />
+    </Reveal>
 
     <section class="section" style="padding-top: 0">
       <div class="container" style="max-width: 860px">
-        <a href={other.href} class="card" style="display: block; text-decoration: none">
-          <span class="mono" style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">
-            Not you?
-          </span>
-          <p class="body" style="margin-top: 8px; color: var(--text-secondary)">{other.label} {other.body}</p>
-        </a>
+        <RevealScale>
+          <a href={other.href} class="card" style="display: block; text-decoration: none">
+            <span class="mono" style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent)">
+              Not you?
+            </span>
+            <p class="body" style="margin-top: 8px; color: var(--text-secondary)">{other.label} {other.body}</p>
+          </a>
+        </RevealScale>
       </div>
     </section>
   </main>
