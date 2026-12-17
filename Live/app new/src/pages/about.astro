@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CONTENT, orgJsonLd } from '../content.js';
+import Reveal from '../components/Reveal.astro';
 import About from '../components/About.jsx';
 ---
 
@@ -11,11 +12,15 @@ import About from '../components/About.jsx';
   jsonLd={orgJsonLd()}
 >
   <main style="padding-top: clamp(40px, 6vw, 72px)">
-    <About />
-    <section class="section" style="padding-top: 0">
-      <div class="container" style="max-width: 800px">
-        <a href="/#intake" class="btn btn-primary btn-arrow">{CONTENT.cta.primary.label}</a>
-      </div>
-    </section>
+    <Reveal>
+      <About />
+    </Reveal>
+    <Reveal>
+      <section class="section" style="padding-top: 0">
+        <div class="container" style="max-width: 800px">
+          <a href="/#intake" class="btn btn-primary btn-arrow">{CONTENT.cta.primary.label}</a>
+        </div>
+      </section>
+    </Reveal>
   </main>
 </Base>

@@ -1,0 +1,23 @@
+---
+import ScaleIn from '@astroanimate/core/ScaleIn';
+
+interface Props {
+  delay?: number;
+  duration?: number;
+  class?: string;
+}
+
+const { delay = 0, duration = 650, class: className = '' } = Astro.props;
+---
+
+<ScaleIn
+  enhance
+  once
+  duration={duration}
+  delay={delay}
+  initialScale={0.97}
+  easing="cubic-bezier(0.4, 0, 0.2, 1)"
+  class={className}
+>
+  <slot />
+</ScaleIn>

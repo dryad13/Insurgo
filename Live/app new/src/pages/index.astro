@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CONTENT, faqJsonLd, orgJsonLd, SITE } from '../content.js';
+import Reveal from '../components/Reveal.astro';
 import Hero from '../components/Hero.jsx';
 import TrustStrip from '../components/TrustStrip.jsx';
 import Paths from '../components/Paths.jsx';
@@ -27,23 +28,59 @@ const jsonLd = [orgJsonLd(), faqJsonLd(CONTENT.faq.items)];
 <Base title={SITE.title} description={SITE.description} path="/" jsonLd={jsonLd}>
   <main>
     <Hero client:visible />
-    <TrustStrip />
-    <Paths />
-    <Divisions />
-    <Philosophy />
-    <ToaStory />
-    <SystemCards client:visible />
-    <IndustryTabs client:visible />
-    <BeforeAfter client:visible />
-    <TimeCalculator client:visible />
-    <Packages />
-    <WeekByWeek />
-    <SelectedWork />
-    <Compare />
-    <FAQ client:load />
-    <FoundingClients />
-    <ChatShowcase client:visible />
-    <About />
-    <FinalCTA client:visible />
+    <Reveal>
+      <TrustStrip />
+    </Reveal>
+    <Reveal>
+      <Paths />
+    </Reveal>
+    <Reveal>
+      <Divisions />
+    </Reveal>
+    <Reveal>
+      <Philosophy />
+    </Reveal>
+    <Reveal>
+      <ToaStory />
+    </Reveal>
+    <Reveal>
+      <SystemCards client:visible />
+    </Reveal>
+    <Reveal>
+      <IndustryTabs client:visible />
+    </Reveal>
+    <Reveal>
+      <BeforeAfter client:visible />
+    </Reveal>
+    <Reveal>
+      <TimeCalculator client:visible />
+    </Reveal>
+    <Reveal>
+      <Packages />
+    </Reveal>
+    <Reveal>
+      <WeekByWeek />
+    </Reveal>
+    <Reveal>
+      <SelectedWork />
+    </Reveal>
+    <Reveal>
+      <Compare />
+    </Reveal>
+    <Reveal>
+      <FAQ client:load />
+    </Reveal>
+    <Reveal>
+      <FoundingClients />
+    </Reveal>
+    <Reveal>
+      <ChatShowcase client:visible />
+    </Reveal>
+    <Reveal>
+      <About />
+    </Reveal>
+    <Reveal>
+      <FinalCTA client:visible />
+    </Reveal>
   </main>
 </Base>
