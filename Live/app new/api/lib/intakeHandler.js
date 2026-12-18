@@ -123,7 +123,7 @@ export async function handleIntake(request) {
   if (!budget.ok) {
     logAbuse('intake_rate_limit', ip, { reason: budget.reason });
     return json(
-      { error: 'Too many requests. Email hello@insurgo.systems instead.' },
+      { error: 'Too many requests. Email corporate@insurgo.systems instead.' },
       429,
       { 'Retry-After': String(budget.retryAfterSec) },
     );
@@ -153,7 +153,7 @@ export async function handleIntake(request) {
   } catch (err) {
     logAbuse('intake_persist', ip, { code: err?.code || 'fail' });
     return json(
-      { error: 'Could not store that request. Email hello@insurgo.systems instead.' },
+      { error: 'Could not store that request. Email corporate@insurgo.systems instead.' },
       503,
     );
   }

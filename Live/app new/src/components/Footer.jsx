@@ -1,4 +1,4 @@
-import { CONTENT } from '../content.js';
+import { CONTENT, SITE } from '../content.js';
 import SmartLink from './SmartLink.jsx';
 
 export default function Footer() {
@@ -6,7 +6,6 @@ export default function Footer() {
 
   return (
     <footer
-      className="site-footer"
       style={{
         borderTop: '1px solid var(--border-subtle)',
         paddingTop: 48,
@@ -133,7 +132,7 @@ export default function Footer() {
             </a>
           ))}
           <a
-            href="mailto:hello@insurgo.systems"
+            href={`mailto:${SITE.email}`}
             className="mono"
             style={{
               fontSize: 12,
@@ -141,7 +140,7 @@ export default function Footer() {
               fontWeight: 510,
             }}
           >
-            hello@insurgo.systems
+            {SITE.email}
           </a>
         </div>
       </div>

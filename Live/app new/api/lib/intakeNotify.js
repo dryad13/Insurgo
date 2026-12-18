@@ -5,7 +5,7 @@
 import { createTransport } from 'nodemailer';
 
 export const DEFAULT_NOTIFY_EMAIL = 'allyabdullah@insurgo.systems';
-const PUBLIC_FROM = 'Insurgo Systems <hello@insurgo.systems>';
+const PUBLIC_FROM = 'Insurgo Systems <corporate@insurgo.systems>';
 
 export function notifyRecipient() {
   const fromEnv = typeof process.env.INTAKE_NOTIFY_EMAIL === 'string'

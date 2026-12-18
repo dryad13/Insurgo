@@ -43,7 +43,7 @@ Keep it under 180 words. Plain text. No headers, no markdown tables. No jargon. 
 export const SITE = {
   name: 'Insurgo Systems',
   url: 'https://insurgo.systems',
-  email: 'hello@insurgo.systems',
+  email: 'corporate@insurgo.systems',
   tagline: 'Built, Not Rented, Convenience Granted.',
   title: 'Insurgo Systems | Your own tech team, without hiring one',
   description:
@@ -642,7 +642,7 @@ export const CONTENT = {
     ],
     submit: 'Request a free call',
     success: 'Thanks. We’ll reply with a time for your free call.',
-    error: 'Something did not send. Email hello@insurgo.systems with the same details.',
+    error: `Something did not send. Email ${SITE.email} with the same details.`,
     honeypot: 'company',
   },
 
@@ -733,7 +733,7 @@ export const CONTENT = {
           { label: 'Demo', href: '/demo' },
           { label: 'Privacy', href: '/privacy' },
           { label: 'Terms', href: '/terms' },
-          { label: 'Email', href: 'mailto:hello@insurgo.systems' },
+          { label: 'Email', href: `mailto:${SITE.email}` },
         ],
       },
     ],
