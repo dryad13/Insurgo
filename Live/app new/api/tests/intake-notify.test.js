@@ -92,7 +92,7 @@ test('Resend notify posts to the private inbox and never returns it', async () =
         assert.deepEqual(body.to, [DEFAULT_NOTIFY_EMAIL]);
         assert.equal(body.reply_to, 'alex@example.com');
         assert.match(body.subject, /startup/);
-        assert.match(body.from, /hello@insurgo.systems/);
+        assert.match(body.from, /corporate@insurgo.systems/);
         assert.deepEqual(result, { sent: 'resend' });
       },
     );

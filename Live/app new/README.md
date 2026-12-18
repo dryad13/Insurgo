@@ -27,7 +27,7 @@ OPENROUTER_API_KEY=… node api/server.js   # :8788
 
 Astro’s Vite proxy forwards `/api` to `http://127.0.0.1:8788`. Without a key, or without a signed-in viewer, chat shows the sample response.
 
-Intake posts to `/api/intake`. Turnstile is required in production (`TURNSTILE_SECRET`). Locally it is skipped if the secret is unset. The public mailto backup stays `hello@insurgo.systems`. After a lead is stored, the API emails a private inbox (`INTAKE_NOTIFY_EMAIL`) via Resend (`RESEND_API_KEY`) or SMTP (`SMTP_HOST` / `SMTP_USER` / `SMTP_PASS`). That address is never sent to the browser. Without a send path, the API still writes JSON under `INTAKE_DIR` and logs `notify: no_transport`. Set the mail env on the **insurgo-api** Render service, not in chat.
+Intake posts to `/api/intake`. Turnstile is required in production (`TURNSTILE_SECRET`). Locally it is skipped if the secret is unset. The public mailto backup stays `corporate@insurgo.systems`. After a lead is stored, the API emails a private inbox (`INTAKE_NOTIFY_EMAIL`) via Resend (`RESEND_API_KEY`) or SMTP (`SMTP_HOST` / `SMTP_USER` / `SMTP_PASS`). That address is never sent to the browser. Without a send path, the API still writes JSON under `INTAKE_DIR` and logs `notify: no_transport`. Set the mail env on the **insurgo-api** Render service, not in chat.
 
 ## WhatsApp
 

@@ -52,7 +52,7 @@ services:
       - key: INTAKE_NOTIFY_EMAIL
         value: allyabdullah@insurgo.systems
       - key: INTAKE_FROM_EMAIL
-        value: Insurgo Systems <hello@insurgo.systems>
+        value: Insurgo Systems <corporate@insurgo.systems>
       - key: RESEND_API_KEY
         sync: false
       - key: SMTP_HOST
