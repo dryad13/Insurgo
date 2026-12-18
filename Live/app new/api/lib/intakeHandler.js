@@ -2,6 +2,7 @@ import { writeFile, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { json, clientIp, logAbuse, isCrossSiteWrite } from './security.js';
 import { consumeIntakeBudget, INTAKE_LIMITS } from './rateLimit.js';
+import { notifyIntake } from './intakeNotify.js';
 
 // 'no-tech' and 'startup' match the current form. The older ids stay valid for links already sent.
 const BUSINESS_TYPES = new Set([
@@ -156,7 +157,16 @@ export async function handleIntake(request) {
       503,
     );
   }
-  logAbuse('intake_ok', ip, { type: parsed.record.businessType });
+
+  let notify = 'none';
+  try {
+    const notified = await notifyIntake(parsed.record);
+    notify = notified.sent || notified.skipped || 'none';
+  } catch (err) {
+    notify = 'fail';
+    logAbuse('intake_notify_fail', ip, { code: err?.code || 'fail' });
+  }
+  logAbuse('intake_ok', ip, { type: parsed.record.businessType, notify });
 
   return json({
     ok: true,
